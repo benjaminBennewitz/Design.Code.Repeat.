@@ -1,4 +1,5 @@
 /* src/app/core/data/studio-content/legal.en.ts */
+import { environment } from '../../../../environments/environment';
 import type { StudioContent } from '../../models/studio.models';
 
 /**
@@ -77,10 +78,13 @@ export const EN_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
       },
       {
         title: 'DCR//TOOLS – Shop preview',
-        paragraphs: [
+        paragraphs: environment.shop.enabled ? [
           'The shop is currently a preview. Inputs in the simulated order and withdrawal forms are processed only within the browser form and are not sent to a shop backend or stored permanently. Please use example data only. No orders, payments or withdrawals are initiated.',
           'Custom inquiries from the shop use the existing contact form, as described above. Before sales begin, this policy will be extended to describe the actual processing of order, payment, invoice and download data and withdrawals.',
           'The support form prepares an email draft locally in your browser. Nothing is automatically submitted or stored by the shop. Opening the draft passes your inputs to your email application. Only when you send the message do we receive the information and any attachments you choose to handle your request. The information on direct email contact applies.',
+        ] : [
+          'DCR//TOOLS is published as a product preview. Ordering, payment, withdrawal and product support functions are not yet available. Public product media and free sample images can be viewed or downloaded without a customer account.',
+          'General and custom inquiries from the shop use the existing contact form, as described above. Before sales begin, this policy will be extended to describe the actual processing of order, payment, invoice and download data and withdrawals.',
         ],
       },
       {

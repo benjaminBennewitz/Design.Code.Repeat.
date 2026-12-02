@@ -28,7 +28,7 @@
           <a routerLink="/" [fragment]="fragment" (click)="closeMenu()"><small>0{{ index + 1 }}</small><span>{{ item.label }}</span><b aria-hidden="true" class="dcr-link-glyph">↗</b></a>
         } @else {
           <a [routerLink]="routeFor(item)" routerLinkActive="is-active"
-            [routerLinkActiveOptions]="{ exact: item.href === '/' }" (click)="closeMenu()"><small>0{{ index + 1 }}</small><span>{{ item.label }}</span><b aria-hidden="true" class="dcr-link-glyph">↗</b></a>
+            [routerLinkActiveOptions]="{ exact: item.href === '/' }" (click)="closeMenu()"><small>0{{ index + 1 }}</small><span>{{ item.label }} @if (item.href === '/shop' && !shopEnabled) { <small class="site-header__shop-status">{{ shopStatus() }}</small> }</span><b aria-hidden="true" class="dcr-link-glyph">↗</b></a>
         }
       }
     </nav>

@@ -210,6 +210,35 @@
   background: var(--dcr-color-lime-text);
 }
 
+.shop-release-notice {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: start;
+  max-width: 65ch;
+  padding: clamp(0.85rem, 2vw, 1.3rem);
+  border: 1px solid var(--dcr-color-border-strong);
+  border-inline-start: 4px solid var(--dcr-color-lime-text);
+  background: var(--dcr-color-surface-solid);
+  color: var(--dcr-color-text);
+}
+
+.shop-release-status {
+  display: inline-block;
+  padding: 0.3rem 0.55rem;
+  background: var(--dcr-color-lime);
+  color: var(--dcr-color-on-lime);
+  font: 800 0.75rem/1.4 var(--dcr-font-mono);
+  text-transform: uppercase;
+}
+
+.shop .shop-release-button:disabled {
+  background: var(--dcr-color-bg-soft);
+  color: var(--dcr-color-text-muted);
+  border-color: var(--dcr-color-border-strong);
+  opacity: 1;
+  white-space: normal;
+}
+
 /* 2. Panels und Formulare */
 
 .shop-panel {

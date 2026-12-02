@@ -10,6 +10,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavigationItem } from '../../core/models/studio.models';
 import { AccessibilityPanelService } from '../../core/services/accessibility-panel.service';
 import { LanguageService } from '../../core/services/language.service';
+import { environment } from '../../../environments/environment';
+import { SHOP_RELEASE_COPY } from '../../core/data/shop-release.data';
 import { ThemeService } from '../../core/services/theme.service';
 
 /** Sticky Header der kommerziellen Website. */
@@ -29,6 +31,9 @@ export class HeaderComponent {
   readonly content = computed(
     /** Sprachabhängige Inhalte der Oberfläche. */ () => this.languageService.content().navigation,
   ); // Sprachabhängige Inhalte der Oberfläche.
+  /** Kennzeichnet den noch nicht freigegebenen Shop in der Navigation. */
+  readonly shopEnabled = environment.shop.enabled;
+  readonly shopStatus = computed(() => SHOP_RELEASE_COPY[this.languageService.language()].navigation);
   readonly menuOpen = signal(false); // Sichtbarkeit der mobilen Navigation.
   readonly brandLabel = computed(
     /** Lokalisierte Beschriftung des Markenlinks. */ () =>

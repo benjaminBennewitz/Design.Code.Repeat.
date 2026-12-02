@@ -2,6 +2,7 @@
 
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../environments/environment';
 import { LanguageService } from '../../core/services/language.service';
 import { ShopProduct, shopImage } from './shop-products.data';
 import { SHOP_SAMPLE_HASHES } from './shop-sample-hashes.data';
@@ -22,6 +23,8 @@ const COPY = {
 export class ShopSampleDownloadComponent {
   readonly product = input.required<ShopProduct>();
   readonly label = input.required<string>();
+  /** Öffentliche Muster bleiben auch vor dem Verkaufsstart verfügbar. */
+  readonly shopEnabled = environment.shop.enabled;
   readonly language = inject(LanguageService).language;
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('verification');
   readonly ui = computed(() => COPY[this.language()]);

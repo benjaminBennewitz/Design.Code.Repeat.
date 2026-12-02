@@ -10,14 +10,17 @@ Deign.Code.Repeat/
 │   │   └── dcr-readme-banner.svg
 │   ├── phase-2-architecture.md
 │   ├── security.md
+│   ├── seo-optimization.md
 │   ├── shop-download-verification.md
 │   ├── shop-legal-launch.md
+│   ├── shop-release.md
 │   └── shop-support.md
 ├── node_modules/
 │   └── ...
 ├── scripts/
 │   ├── deploy-dcr-local.cmd
-│   └── deploy-dcr-server.sh
+│   ├── deploy-dcr-server.sh
+│   └── generate-sitemap.cjs
 ├── src/
 │   ├── app/
 │   │   ├── core/
@@ -83,6 +86,7 @@ Deign.Code.Repeat/
 │   │   │   │   │   └── studio.en.ts
 │   │   │   │   ├── reference-case-projects.ts
 │   │   │   │   ├── reference-case-ui.ts
+│   │   │   │   ├── shop-release.data.ts
 │   │   │   │   ├── studio-content.spec.ts
 │   │   │   │   └── studio-content.ts
 │   │   │   ├── models/
@@ -289,6 +293,8 @@ Deign.Code.Repeat/
 │   │   │   │   ├── shop-product.component.scss
 │   │   │   │   ├── shop-product.component.ts
 │   │   │   │   ├── shop-products.data.ts
+│   │   │   │   ├── shop-release.guard.spec.ts
+│   │   │   │   ├── shop-release.guard.ts
 │   │   │   │   ├── shop-roadmap.data.ts
 │   │   │   │   ├── shop-sample-download.component.html
 │   │   │   │   ├── shop-sample-download.component.scss
@@ -498,11 +504,11 @@ Deign.Code.Repeat/
 │   │   ├── images/
 │   │   │   ├── ci/
 │   │   │   │   ├── beitrag/
-│   │   │   │   │   ├── 01--DCR-Beitrag--Vorstellung.webp
-│   │   │   │   │   ├── 02--DCR-Beitrag--Website-Check.webp
-│   │   │   │   │   ├── 03--DCR-Beitrag--Work-Smarter.webp
-│   │   │   │   │   └── 04--DCR-Beitrag--Make-it-visible.webp
-│   │   │   │   ├── Cyber-Tech-Banner_Design.Code.Repeat.webp
+│   │   │   │   │   ├── 01--Vorstellung.png
+│   │   │   │   │   ├── 02--Website-Check.png
+│   │   │   │   │   ├── 03--Work-Smarter.png
+│   │   │   │   │   └── 04--Make-it-visible.png
+│   │   │   │   ├── 00--Titelbild.png
 │   │   │   │   ├── DCR-Logo-Horizontal.webp
 │   │   │   │   └── DCR-Logo-Vertikal.webp
 │   │   │   ├── projects/
@@ -664,6 +670,11 @@ Deign.Code.Repeat/
 │   │   │   │   ├── year-grid-cover.webp
 │   │   │   │   ├── year-grid-layout.webp
 │   │   │   │   └── year-grid-preview.mp4
+│   │   │   ├── social/
+│   │   │   │   ├── default.jpg
+│   │   │   │   ├── design.jpg
+│   │   │   │   ├── software.jpg
+│   │   │   │   └── website-check.jpg
 │   │   │   └── studio/
 │   │   │       ├── ben-head.webp
 │   │   │       ├── ben-sip.webp

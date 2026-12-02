@@ -7,6 +7,8 @@ export const environment = {
   production: true,
   siteUrl: 'https://design-code-repeat.de',
   apiBaseUrl: '/api',
+  /** Freigabe erst nach vollständiger Integration der Shop-API und Zahlungsabwicklung. */
+  shop: { enabled: false },
   auditDemoMode: false,
   robots: 'index, follow',
 } as const;

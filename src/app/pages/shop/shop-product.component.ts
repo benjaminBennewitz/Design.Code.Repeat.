@@ -8,6 +8,8 @@ import { SeoService } from '../../core/services/seo.service';
 import { SHOP_PACKAGES, formatPackageSize } from './shop-packages.data';
 import { ShopSampleDownloadComponent } from './shop-sample-download.component';
 import { SHOP_COPY } from './shop-copy.data';
+import { environment } from '../../../environments/environment';
+import { SHOP_RELEASE_COPY } from '../../core/data/shop-release.data';
 import { ShopInformationComponent } from './shop-information.component';
 import { SHOP_PRODUCTS, ShopProduct, formatShopPrice, shopImage } from './shop-products.data';
 
@@ -27,6 +29,9 @@ export class ShopProductComponent {
   private readonly params = toSignal(this.route.paramMap, { requireSync: true });
 
   readonly language = inject(LanguageService).language;
+  /** Öffentlicher Freigabestatus und lokalisierte Vorankündigung. */
+  readonly shopEnabled = environment.shop.enabled;
+  readonly release = computed(() => SHOP_RELEASE_COPY[this.language()]);
   readonly ui = computed(() => SHOP_COPY[this.language()]);
   readonly product = computed(() => SHOP_PRODUCTS.find(item => item.slug === this.params().get('slug')));
   readonly packageInfo = computed(() => SHOP_PACKAGES[this.product()?.slug ?? '']);
@@ -48,9 +53,9 @@ export class ShopProductComponent {
       const product = this.product();
       this.seo.setPage({
         title: `${product?.name[this.language()] ?? this.ui().missing} | DCR//TOOLS`,
-        description: product?.copy[this.language()].description ?? this.ui().missingText,
+        description: product ? (this.shopEnabled ? product.copy[this.language()].description : `${product.copy[this.language()].description} ${this.release().availableSoon}.`) : this.ui().missingText,
         keywords: product ? [product.name[this.language()], 'InDesign', 'DCR Tools'] : [],
-      }, product ? `/shop/product/${product.slug}` : '/shop', 'website', 'noindex, follow');
+      }, product ? `/shop/product/${product.slug}` : '/shop', 'website', this.shopEnabled && product ? environment.robots : 'noindex, follow');
     });
   }
 

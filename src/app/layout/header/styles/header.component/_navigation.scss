@@ -59,6 +59,17 @@
     letter-spacing: 0;
   }
 
+  .site-header nav a .site-header__shop-status {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 0 0 0.45rem;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid currentColor;
+    font: 800 0.65rem/1.3 var(--dcr-font-mono);
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
   .site-header nav a > span {
     transform: translateX(0);
     transition: transform 280ms var(--dcr-ease-out);

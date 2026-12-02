@@ -45,10 +45,10 @@
 <section class="shop-info shop-info--support">
   <span class="shop-info__support-icon material-symbols-outlined" aria-hidden="true">support_agent</span>
   <div>
-    <h2>{{ ui().supportTitle }}</h2>
-    <p class="shop-info__intro">{{ ui().supportText }}</p>
+    <h2>{{ shopEnabled ? ui().supportTitle : release().questions }}</h2>
+    <p class="shop-info__intro">{{ shopEnabled ? ui().supportText : release().contactText }}</p>
   </div>
-  <a class="dcr-button dcr-button--ghost" routerLink="/kontakt">{{ ui().support }}
+  <a class="dcr-button dcr-button--ghost" routerLink="/kontakt">{{ shopEnabled ? ui().support : release().contact }}
     <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
   </a>
 </section>

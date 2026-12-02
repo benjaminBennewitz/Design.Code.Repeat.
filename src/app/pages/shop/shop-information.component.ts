@@ -4,6 +4,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { SHOP_COPY } from './shop-copy.data';
+import { environment } from '../../../environments/environment';
+import { SHOP_RELEASE_COPY } from '../../core/data/shop-release.data';
 
 /** Gemeinsame Informationen für Katalog und Produktdetail. */
 @Component({
@@ -22,5 +24,8 @@ export class ShopInformationComponent {
   /** Kennzeichnet den Katalog, der zusätzlich einen allgemeinen Überblick erhält. */
   readonly showOverview = input(false);
 
+  /** Öffentlicher Freigabestatus und lokalisierte Vorankündigung. */
+  readonly shopEnabled = environment.shop.enabled;
+  readonly release = computed(() => SHOP_RELEASE_COPY[this.language.language()]);
   readonly ui = computed(() => SHOP_COPY[this.language.language()]);
 }

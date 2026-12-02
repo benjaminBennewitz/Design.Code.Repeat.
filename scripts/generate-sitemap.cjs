@@ -40,9 +40,26 @@ function publicPaths() {
   }
   const slugs = services.elements.map(service => string(property(service, 'slug'), 'Leistungs-Slug'));
   const paths = [];
+  const production = initializer('src/environments/environment.production.ts', 'environment');
+  const shopEnabled = property(property(production, 'shop'), 'enabled');
+  if (shopEnabled?.kind !== ts.SyntaxKind.TrueKeyword && shopEnabled?.kind !== ts.SyntaxKind.FalseKeyword) {
+    throw new Error('SEO: shop.enabled muss ein Boolean-Literal sein.');
+  }
   for (const route of routes.elements) {
     const routePath = string(property(route, 'path'), 'Routenpfad');
     const index = property(property(route, 'data'), 'seoIndex');
+    if (routePath === 'shop') {
+      if (shopEnabled.kind === ts.SyntaxKind.TrueKeyword) {
+        const products = initializer('src/app/pages/shop/shop-products.data.ts', 'SHOP_PRODUCTS');
+        if (!ts.isArrayLiteralExpression(products)) throw new Error('SEO: Shop-Produktstruktur nicht erkannt.');
+        paths.push('/shop', ...products.elements.map(product => {
+          const slug = string(property(product, 'slug'), 'Produkt-Slug');
+          if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`SEO: Ungültiger Produkt-Slug ${slug}.`);
+          return `/shop/product/${slug}`;
+        }));
+      }
+      continue;
+    }
     if (routePath === '**' || index?.kind === ts.SyntaxKind.FalseKeyword) continue;
     if (routePath === 'leistungen/:slug') {
       paths.push(...slugs.map(slug => `/leistungen/${slug}`));

@@ -4,6 +4,7 @@
  */
 
 import { Routes } from '@angular/router';
+import { environment } from '../environments/environment';
 import { DE_SERVICES_CONTENT } from './core/data/studio-content/services.de';
 
 /** Öffentliche Routen. */
@@ -90,7 +91,7 @@ export const routes: Routes = [
   },
   {
     path: 'shop',
-    data: { seoIndex: false },
+    data: { seoIndex: environment.shop.enabled },
     /** Lädt den Produktkatalog und dessen Unterseiten bei Bedarf. */
     loadChildren: () => import('./pages/shop/shop.routes').then(module => module.SHOP_ROUTES),
   },

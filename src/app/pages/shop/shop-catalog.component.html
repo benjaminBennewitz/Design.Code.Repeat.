@@ -6,6 +6,12 @@
         <h1>DCR<span>//</span>TOOLS<span>_</span></h1>
         <h2>{{ ui().heroClaim }}</h2>
         <p class="shop-lead">{{ ui().intro }}</p>
+        @if (!shopEnabled) {
+          <aside class="shop-release-notice">
+            <strong class="shop-release-status">{{ release().status }}</strong>
+            <p>{{ release().announcement }}</p>
+          </aside>
+        }
         <div class="shop-hero__actions">
           <a class="dcr-button dcr-button--accent" [routerLink]="[]" fragment="shop-catalog" [queryParamsHandling]="'preserve'">
             {{ ui().showTools }}
@@ -78,8 +84,8 @@
       <div><p class="shop-code">{{ ui().catalogKicker }}</p><h2 id="shop-catalog-title">{{ ui().catalog }}</h2></div>
       <div class="shop-catalog__intro">
         <p>{{ ui().catalogIntro }}</p>
-        <a class="dcr-button dcr-button--ghost shop-support-link" routerLink="/shop/support">
-          <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>{{ ui().supportLink }}
+        <a class="dcr-button dcr-button--ghost shop-support-link" [routerLink]="shopEnabled ? '/shop/support' : '/kontakt'">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ shopEnabled ? 'support_agent' : 'chat' }}</span>{{ shopEnabled ? ui().supportLink : release().contact }}
           <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
         </a>
       </div>
@@ -130,6 +136,8 @@
               <p class="shop-code">{{ entry.code }} <span>{{ ui()[entry.category] }}</span></p>
               @if (entry.kind === 'concept') {
                 <span class="shop-card__tag">{{ entry.inquiryOnly ? ui().inquiryTag : ui().roadmapStatus }}</span>
+              } @else if (!shopEnabled && entry.cents) {
+                <span class="shop-card__tag">{{ release().availableSoon }}</span>
               } @else if (entry.category === 'bundle' || !entry.cents) {
                 <span class="shop-card__tag">{{ entry.cents ? ui().bundleTag : ui().freeTag }}</span>
               }
@@ -142,11 +150,14 @@
             <p>{{ entry.description }}</p>
             <div class="shop-card__actions">
               @if (entry.kind === 'product') {
+                @if (!shopEnabled && entry.cents) { <span class="shop-code">{{ release().plannedPrice }}</span> }
                 <strong>{{ entry.cents ? price(entry.cents, language()) : ui().free }}</strong>
                 <div>
                   <a class="dcr-button dcr-button--ghost" [routerLink]="['/shop/product', entry.slug]"
                     [attr.aria-label]="ui().details + ' · ' + entry.name[language()]">{{ ui().cardDetails }} <span class="material-symbols-outlined" aria-hidden="true">east</span></a>
-                  @if (entry.cents) {
+                  @if (entry.cents && !shopEnabled) {
+                    <button class="dcr-button dcr-button--ghost shop-release-button" type="button" disabled>{{ release().availableSoon }}</button>
+                  } @else if (entry.cents) {
                     <a class="dcr-button dcr-button--accent" [routerLink]="['/shop/checkout', entry.slug]"
                       [attr.aria-label]="ui().checkoutLink + ' · ' + entry.name[language()]">{{ ui().checkoutLink }}</a>
                   } @else {

@@ -16,7 +16,7 @@
   } @else if (state() === 'error') {
     <button class="dcr-button dcr-button--ghost" type="button" (click)="verify()">{{ ui().retry }}</button>
   }
-  <a class="dcr-button dcr-button--ghost" routerLink="/shop/support" [queryParams]="{ product: product().slug, type: 'download' }" (click)="verification.close()">
+  <a class="dcr-button dcr-button--ghost" [routerLink]="shopEnabled ? '/shop/support' : '/kontakt'" [queryParams]="shopEnabled ? { product: product().slug, type: 'download' } : null" (click)="verification.close()">
     <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>{{ ui().support }}
   </a>
 </dialog>

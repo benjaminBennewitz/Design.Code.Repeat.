@@ -9,6 +9,8 @@ import { Router, RouterLink } from '@angular/router';
 import { FOOTER_UI } from './footer-ui.data';
 import { CookieConsentService } from '../../core/services/cookie-consent.service';
 import { LanguageService } from '../../core/services/language.service';
+import { environment } from '../../../environments/environment';
+import { SHOP_RELEASE_COPY } from '../../core/data/shop-release.data';
 
 /** Globaler, interaktiver Footer. */
 @Component({
@@ -24,6 +26,9 @@ export class FooterComponent {
   private readonly router = inject(Router);                                                                            // Router für direkte Links zu den vorhandenen Leistungsdetailseiten.
   readonly cookieConsentService = inject(CookieConsentService);                                                        // Privacy-Control-Zustand für den Cookie-Einstellungslink.
   readonly content = computed(/** Sprachabhängiger Gesamtcontent. */ () => this.languageService.content());            // Sprachabhängiger Gesamtcontent.
+  /** Zeigt nur öffentlich freigegebene Shop-Funktionen im Footer. */
+  readonly shopEnabled = environment.shop.enabled;
+  readonly shopStatus = computed(() => SHOP_RELEASE_COPY[this.languageService.language()].navigation);
   readonly activePanel = signal<number>(0);                                                                            // Aktives Footer-Panel: Sitemap oder Rechtliches.
   readonly year = new Date().getFullYear();                                                                            // Aktuelles Jahr.
   readonly ui = computed(/** Sprachabhängige Footer-Steuertexte. */ () => FOOTER_UI[this.languageService.language()]); // Sprachabhängige Footer-Steuertexte.

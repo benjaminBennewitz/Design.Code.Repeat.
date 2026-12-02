@@ -8,6 +8,8 @@ import { LanguageService } from '../../core/services/language.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ShopSampleDownloadComponent } from './shop-sample-download.component';
 import { SHOP_COPY } from './shop-copy.data';
+import { environment } from '../../../environments/environment';
+import { SHOP_RELEASE_COPY } from '../../core/data/shop-release.data';
 import { ShopInformationComponent } from './shop-information.component';
 import { SHOP_PRODUCTS, ShopCategory, ShopProduct, formatShopPrice, shopImage } from './shop-products.data';
 
@@ -59,6 +61,9 @@ export class ShopCatalogComponent {
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
 
   readonly language = inject(LanguageService).language;
+  /** Öffentlicher Freigabestatus und lokalisierte Vorankündigung. */
+  readonly shopEnabled = environment.shop.enabled;
+  readonly release = computed(() => SHOP_RELEASE_COPY[this.language()]);
   readonly ui = computed(() => SHOP_COPY[this.language()]);
   readonly categories: readonly CategoryFilter[] = ['all', 'indesign', 'illustrator', 'photoshop', 'excel', 'word', 'project', 'bundle'];
   readonly sorts: readonly SortOrder[] = ['featured', 'ascending', 'descending'];
@@ -116,10 +121,10 @@ export class ShopCatalogComponent {
 
   constructor() {
     effect(() => this.seo.setPage({
-      title: 'DCR//TOOLS | Design. Code. Repeat.',
-      description: this.ui().intro,
+      title: `${this.shopEnabled ? 'DCR//TOOLS' : this.release().catalogTitle} | Design. Code. Repeat.`,
+      description: this.shopEnabled ? this.ui().intro : this.release().announcement,
       keywords: ['InDesign', 'Excel', 'DCR Tools'],
-    }, '/shop', 'website', 'noindex, follow'));
+    }, '/shop', 'website', this.shopEnabled ? environment.robots : 'noindex, follow'));
   }
 
   /**
