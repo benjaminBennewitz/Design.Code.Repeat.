@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Ergänzende Kampagnen-CI
+   ========================================================================== */
+:host {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  --brand-magenta: var(--dcr-color-brand-magenta);
+  --brand-cyan: var(--dcr-color-brand-cyan);
+}
+
+:host([data-variant='geometry']) {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.brand-geometry {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.brand-shape {
+  position: absolute;
+  display: block;
+  animation: brand-drift 14s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.brand-geometry__hatch {
+  top: 26%;
+  left: -1.6rem;
+  width: clamp(2.5rem, 5vw, 5rem);
+  aspect-ratio: 1.4;
+  background: repeating-linear-gradient(135deg, currentColor 0 3px, transparent 3px 11px);
+  color: var(--dcr-color-text);
+  opacity: 0.16;
+}
+
+.brand-geometry__arc {
+  right: -0.75rem;
+  top: 20%;
+  width: clamp(3rem, 5.5vw, 6rem);
+  aspect-ratio: 1;
+  border: clamp(0.35rem, 0.8vw, 0.7rem) solid var(--brand-cyan);
+  border-radius: 50%;
+  clip-path: inset(0 0 50% 50%);
+  opacity: 0.30;
+  animation-delay: -5s;
+  animation-direction: reverse;
+}
+
+.brand-geometry__pixels {
+  left: 16%;
+  bottom: 5%;
+  width: 2rem;
+  height: 1.5rem;
+  background: repeating-conic-gradient(var(--brand-magenta) 0% 25%, transparent 0% 50%) 0 0 / 8px 8px;
+  opacity: 0.42;
+  animation-delay: -8s;
+}
+
+/* ==========================================================================
+   David – getrennte Bild- und Bewegungsebenen
+   ========================================================================== */
+.brand-sculpture {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 720 / 917;
+}
+
+.brand-sculpture__figure {
+  position: absolute;
+  inset: 0;
+  animation: brand-float 10s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.brand-sculpture__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-sculpture__disc {
+  top: 10%;
+  right: 0;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brand-cyan) 1px, transparent 1.4px) 0 0 / 5px 5px;
+  clip-path: inset(0 0 0 50%);
+  opacity: 0.55;
+  animation-delay: -3s;
+}
+
+.brand-sculpture__hatch {
+  bottom: 13%;
+  left: 1%;
+  width: 39%;
+  aspect-ratio: 1.4;
+  background: repeating-linear-gradient(135deg, var(--dcr-color-text) 0 2px, transparent 2px 7px);
+  opacity: 0.22;
+  animation-delay: -7s;
+}
+
+.brand-sculpture__censor {
+  position: absolute;
+  top: 26%;
+  left: 27%;
+  width: 49%;
+  color: var(--brand-magenta);
+  overflow: visible;
+  transform-origin: center;
+  animation: brand-censor-shift 9s steps(1, end) infinite;
+  animation-play-state: paused;
+}
+
+.brand-sculpture__fragments {
+  animation: brand-fragment-shift 9s steps(1, end) infinite;
+  animation-play-state: paused;
+}
+
+:host(.is-visible) :is(.brand-shape, .brand-sculpture__figure, .brand-sculpture__censor, .brand-sculpture__fragments) {
+  animation-play-state: running;
+}
+
+@keyframes brand-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+  50% { transform: translate(0.4rem, -0.45rem) rotate(5deg); }
+}
+
+@keyframes brand-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.3rem); }
+}
+
+@keyframes brand-censor-shift {
+  0%, 79%, 86%, 100% { transform: none; }
+  80% { transform: translateX(2%) skewX(-5deg); }
+  83% { transform: translateX(-2%) skewX(4deg); }
+}
+
+@keyframes brand-fragment-shift {
+  0%, 79%, 87%, 100% { transform: none; }
+  80% { transform: translate(-5px, 3px); }
+  84% { transform: translate(6px, -2px); }
+}
+
+/* ==========================================================================
+   Responsive und Accessibility
+   ========================================================================== */
+@media (max-width: 760px) {
+  .brand-geometry__arc { right: -1.3rem; }
+  .brand-geometry__hatch { left: -1.7rem; }
+  .brand-geometry__pixels { left: 12%; bottom: 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.brand-shape, .brand-sculpture__figure, .brand-sculpture__censor, .brand-sculpture__fragments) {
+    animation: none;
+  }
+}
+
+:host-context(:root[data-motion='reduced']) :is(.brand-shape, .brand-sculpture__figure, .brand-sculpture__censor, .brand-sculpture__fragments),
+:host-context(:root[data-motion='off']) :is(.brand-shape, .brand-sculpture__figure, .brand-sculpture__censor, .brand-sculpture__fragments) {
+  animation: none;
+}
+
+:host-context(:root[data-comfort='simple']),
+:host-context(:root[data-contrast='high']) {
+  display: none;
+}
+
+:host-context(:root[data-color-vision='deuteranopia']),
+:host-context(:root[data-color-vision='protanopia']),
+:host-context(:root[data-color-vision='tritanopia']),
+:host-context(:root[data-color-vision='achromatopsia']) {
+  --brand-magenta: var(--dcr-color-pink);
+  --brand-cyan: var(--dcr-color-primary);
+}

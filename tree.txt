@@ -332,6 +332,10 @@ dcr/
 │   │   │   │   ├── audit-promo.component.html
 │   │   │   │   ├── audit-promo.component.scss
 │   │   │   │   └── audit-promo.component.ts
+│   │   │   ├── brand-motif/
+│   │   │   │   ├── brand-motif.component.html
+│   │   │   │   ├── brand-motif.component.scss
+│   │   │   │   └── brand-motif.component.ts
 │   │   │   ├── contact-form/
 │   │   │   │   ├── contact-form.component.html
 │   │   │   │   ├── contact-form.component.scss
@@ -496,6 +500,7 @@ dcr/
 │   │   │   │   │   ├── 03--DCR-Beitrag--Work-Smarter.webp
 │   │   │   │   │   └── 04--DCR-Beitrag--Make-it-visible.webp
 │   │   │   │   ├── Cyber-Tech-Banner_Design.Code.Repeat.webp
+│   │   │   │   ├── david-halftone.webp
 │   │   │   │   ├── DCR-Logo-Horizontal.webp
 │   │   │   │   └── DCR-Logo-Vertikal.webp
 │   │   │   ├── projects/

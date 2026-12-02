@@ -73,17 +73,10 @@ export class HomePageComponent {
     /** Definiert einen sprachlich korrekten Ersatzumbruch für schmale Prozessüberschriften. */
     () => this.content().home.process.title.replace('Überraschungen', 'Über\u00adraschungen'),
   ); // Definiert einen sprachlich korrekten Ersatzumbruch für schmale Prozessüberschriften.
-  readonly heroClaimLines = computed(
-    /** Lokalisierte Zeilen des Hero-Claims. */
-    () => HERO_CLAIM_LINES[this.languageService.language()],
-  ); // Lokalisierte Zeilen des Hero-Claims.
-  readonly heroClaimLabel = computed(
-    /** Zugängliche Gesamtbeschriftung des Hero-Claims. */
-    () =>
-      this.languageService.language() === 'de'
-        ? 'Digitale Produkte, die Arbeit erledigen.'
-        : 'Digital products that get work done.',
-  ); // Zugängliche Gesamtbeschriftung des Hero-Claims.
+  /** Sprachunabhängiger Markenname; die animierten Slots ersetzen die sichtbaren Punkte. */
+  readonly heroClaimLines = HERO_CLAIM_LINES;
+  /** Vollständige Markenbezeichnung für assistive Technologien. */
+  readonly heroClaimLabel = `${HERO_CLAIM_LINES.join('.')}.`;
   readonly heroSymbolAnimations = this.createHeroSymbolAnimations(); // Zufällig verteilte, pro Slot unterschiedliche Bewegungsmuster der Hero-Symbole.
   readonly openFaqIndex = signal<number>(0);                         // Index des aktuell geöffneten FAQ-Eintrags. -1 bedeutet: alle geschlossen.
 

@@ -7,6 +7,7 @@
 import { ScrollRevealDirective } from '../../shared/scroll-reveal.directive';
 import { RouterLink } from '@angular/router';
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { BrandMotifComponent } from '../../shared/brand-motif/brand-motif.component';
 import { ActionButtonComponent } from '../../shared/action-button/action-button.component';
 import { InfiniteMarqueeComponent } from '../../shared/infinite-marquee/infinite-marquee.component';
 import { SectionHeadingComponent } from '../../shared/section-heading/section-heading.component';
@@ -24,6 +25,7 @@ import { TextRevealDirective } from '../../shared/text-reveal.directive';
     ScrollRevealDirective,
     RouterLink,
     ActionButtonComponent,
+    BrandMotifComponent,
     InfiniteMarqueeComponent,
     SectionHeadingComponent,
     SystemGridComponent,

@@ -65,6 +65,8 @@
   --dcr-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dcr-color-contrast-dark: #080808;
   --dcr-color-contrast-light: #ffffff;
+  --dcr-color-brand-magenta: #ff008e;
+  --dcr-color-brand-cyan: #00dbe9;
   --dcr-shadow-hard: 9px 9px 0 color-mix(in srgb, var(--dcr-color-text) 13%, transparent);
 
   /* Semantische Vordergrundrollen: Akzentfläche und Akzenttext bleiben getrennt steuerbar. */

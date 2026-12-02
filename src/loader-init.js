@@ -14,8 +14,28 @@ class StartupLoader {
       this.root.classList.remove('dcr-initial-load', 'dcr-app-hidden');
       return;
     }
+    this.restoreAccessibilityPreferences();
     window.addEventListener('dcr:app-ready', this.handleAppReady.bind(this), { once: true });
     window.setTimeout(this.handleMinimumElapsed.bind(this), 3000);
+  }
+
+  /** Übernimmt gespeicherte Motion- und Darstellungspräferenzen bereits vor dem Angular-Start. */
+  restoreAccessibilityPreferences() {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('dcr-studio-accessibility-v1') ?? 'null');
+      if (!saved) return;
+      const allowed = {
+        motion: ['full', 'reduced', 'off'],
+        comfort: ['expressive', 'simple'],
+        contrast: ['normal', 'high'],
+        colorVision: ['default', 'deuteranopia', 'protanopia', 'tritanopia', 'achromatopsia'],
+      };
+      for (const [key, values] of Object.entries(allowed)) {
+        if (values.includes(saved[key])) this.root.dataset[key] = saved[key];
+      }
+    } catch {
+      // Der Loader bleibt auch ohne verfügbaren LocalStorage funktionsfähig.
+    }
   }
 
   /** Fordert nach dem Angular-Start die kritischen Fonts an und prüft die Freigabe. */

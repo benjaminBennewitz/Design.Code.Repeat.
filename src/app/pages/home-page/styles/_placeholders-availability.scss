@@ -96,10 +96,6 @@
     line-height: 1.45;
   }
 
-  .home-hero__line--symbol-end {
-    grid-template-columns: max-content var(--hero-symbol-size);
-  }
-
   .faq-list__related a {
     color: var(--dcr-color-primary-text);
     text-decoration: underline;

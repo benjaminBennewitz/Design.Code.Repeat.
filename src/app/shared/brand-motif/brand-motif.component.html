@@ -1,0 +1,23 @@
+@if (variant() === 'sculpture') {
+  <div class="brand-sculpture">
+    <span class="brand-shape brand-sculpture__disc"></span>
+    <span class="brand-shape brand-sculpture__hatch"></span>
+    <div class="brand-sculpture__figure">
+      <img src="assets/images/ci/david-halftone.webp" alt="" width="720" height="917" loading="lazy" decoding="async">
+      <svg class="brand-sculpture__censor" viewBox="0 0 200 72" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M4 13 17 10 17 7 32 9 44 5 61 8 79 4 91 8 109 5 124 8 143 5 154 9 174 7 174 11 187 9 187 17 193 17 193 27 184 27 184 37 168 37 168 40 153 38 135 43 118 39 100 44 81 40 64 44 48 41 35 45 21 41 9 44 9 36 2 36 2 26 6 26Z" />
+        <path fill="currentColor" d="M25 35H29V68H25ZM35 38H37V55H35ZM149 38H152V53H149ZM58 40H60V48H58Z" />
+        <g class="brand-sculpture__fragments" fill="currentColor">
+          <path d="M0 5H5V10H0ZM13 0H19V5H13ZM190 4H198V12H190ZM182 43H192V53H182ZM195 29H200V35H195ZM168 48H174V54H168ZM4 49H10V55H4ZM38 2H42V6H38Z" />
+          <path d="M179 1H183V5H179ZM6 62H9V65H6ZM158 57H162V61H158Z" opacity=".55" />
+        </g>
+      </svg>
+    </div>
+  </div>
+} @else {
+  <div class="brand-geometry">
+    <span class="brand-shape brand-geometry__hatch"></span>
+    <span class="brand-shape brand-geometry__arc"></span>
+    <span class="brand-shape brand-geometry__pixels"></span>
+  </div>
+}
