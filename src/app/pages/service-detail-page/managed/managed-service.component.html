@@ -12,7 +12,7 @@
         <a class="dcr-button managed-button" routerLink="/kontakt">{{ service().ctaLabel }} <span aria-hidden="true" class="dcr-link-glyph">↗</span></a>
       </div>
       <aside class="managed-offer" [attr.aria-label]="content().priceLabel">
-        <div class="managed-offer__top"><span>{{ content().priceLabel }}</span><span aria-hidden="true">B²</span></div>
+        <div class="managed-offer__top"><span>{{ content().priceLabel }}</span><span class="material-symbols-outlined managed-offer__icon" aria-hidden="true">{{ service().icon }}</span></div>
         @if (content().location; as location) { <p class="managed-offer__location">{{ location }}</p> }
         <p class="managed-offer__price">{{ service().price }}</p>
         <p class="managed-offer__note">{{ content().priceNote }}</p>
@@ -32,7 +32,7 @@
 
   <section class="managed-promise dcr-section" aria-labelledby="managed-promise-title">
     <div class="dcr-container managed-promise__layout">
-      <span class="managed-promise__mark" aria-hidden="true">↗</span>
+      <span class="managed-promise__mark material-symbols-outlined" aria-hidden="true">north_east</span>
       <div><h2 id="managed-promise-title" [dcrTextReveal]="content().promise"></h2><p>{{ content().promiseText }}</p></div>
     </div>
   </section>

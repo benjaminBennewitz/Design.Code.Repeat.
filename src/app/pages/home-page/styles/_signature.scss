@@ -1,0 +1,79 @@
+@mixin render {
+  .home-signature {
+    display: grid;
+    align-items: center;
+    min-height: 72svh;
+    overflow: clip;
+    border-block: 1px solid var(--dcr-color-border);
+    background:
+      radial-gradient(ellipse at 82% 55%, color-mix(in srgb, var(--dcr-color-primary) 12%, transparent), transparent 58%),
+      var(--dcr-color-bg-soft);
+    color: var(--dcr-color-text);
+  }
+
+  .home-signature__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 6rem);
+  }
+
+  .home-signature__copy {
+    min-width: 0;
+  }
+
+  .home-signature h2 {
+    margin-block: 1.25rem;
+    font: 900 clamp(2.5rem, 6vw, 6.5rem)/.95 var(--dcr-font-display);
+    letter-spacing: -.055em;
+    text-wrap: balance;
+  }
+
+  .home-signature h2 span {
+    display: block;
+    color: var(--dcr-color-pink-text);
+  }
+
+  .home-signature__lead {
+    max-width: 36ch;
+    margin: 0;
+    font: 800 clamp(1rem, 1.6vw, 1.4rem)/1.4 var(--dcr-font-mono);
+    text-wrap: balance;
+  }
+
+  .home-signature__text {
+    max-width: 46ch;
+    margin-block: 1rem 0;
+    color: var(--dcr-color-text-muted);
+    line-height: 1.65;
+  }
+
+  .home-signature dcr-brand-motif {
+    justify-self: center;
+    width: min(100%, 28rem, 49svh);
+  }
+
+  :host-context(:root:is([data-comfort='simple'], [data-contrast='high'])) .home-signature {
+    min-height: 0;
+    background: var(--dcr-color-bg);
+  }
+
+  :host-context(:root:is([data-comfort='simple'], [data-contrast='high'])) .home-signature__layout {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 760px) {
+    .home-signature {
+      min-height: 0;
+    }
+
+    .home-signature__layout {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .home-signature dcr-brand-motif {
+      width: min(86%, 20rem);
+    }
+  }
+}

@@ -54,7 +54,7 @@
       </div>
       <div class="home-capabilities__grid">
         @for (service of content().services.slice(0, 4); track service.slug; let index = $index) {
-          <a class="home-capabilities__item" [class.home-capabilities__item--care]="service.slug === 'wartung'" [attr.aria-describedby]="'home-capability-detail-' + service.slug" [routerLink]="'/leistungen/' + service.slug" [attr.aria-label]="service.title">
+          <a class="home-capabilities__item" [attr.data-service]="service.slug" [class.home-capabilities__item--care]="service.slug === 'wartung'" [attr.aria-describedby]="'home-capability-detail-' + service.slug" [routerLink]="'/leistungen/' + service.slug" [attr.aria-label]="service.title">
             <div class="home-capabilities__top">
               <span class="home-capabilities__index">0{{ index + 1 }}</span>
               <span class="material-symbols-outlined home-capabilities__arrow" aria-hidden="true">arrow_outward</span>
@@ -72,7 +72,6 @@
       </div>
     </div>
   </section>
-
 
 <dcr-audit-promo />
 

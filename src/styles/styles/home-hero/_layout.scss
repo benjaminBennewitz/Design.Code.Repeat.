@@ -37,13 +37,85 @@
   }
 
   .home-hero {
+    --hero-background: var(--dcr-color-bg);
+    --hero-glow-blue: 19%;
+    --hero-glow-pink: 15%;
+    --hero-grid-opacity: 0.44;
+    --hero-pattern-blue-strength: 37%;
+    --hero-pattern-pink-strength: 55%;
+    --hero-pattern-line-strength: 14%;
     position: relative;
     isolation: isolate;
     height: calc(100svh - var(--dcr-header-height));
     min-height: 36rem;
     overflow: hidden;
-    background: color-mix(in srgb, var(--dcr-color-primary) 7%, var(--dcr-color-surface-strong));
+    background:
+      radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--dcr-color-primary) var(--hero-glow-blue), transparent), transparent 49%),
+      radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--dcr-color-pink) var(--hero-glow-pink), transparent), transparent 46%),
+      var(--hero-background);
     color: var(--dcr-color-text);
+  }
+
+  :root[data-theme='light'] .home-hero {
+    --hero-background: var(--dcr-color-surface-solid);
+    --hero-glow-blue: 11%;
+    --hero-glow-pink: 9%;
+    --hero-grid-opacity: 0.62;
+    --hero-pattern-blue-strength: 26%;
+    --hero-pattern-pink-strength: 34%;
+    --hero-pattern-line-strength: 12%;
+  }
+
+  .home-hero::before,
+  .home-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+  }
+
+  .home-hero::before {
+    background-image:
+      linear-gradient(var(--dcr-color-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--dcr-color-border) 1px, transparent 1px);
+    background-size: clamp(32px, 5vw, 88px) clamp(32px, 5vw, 88px);
+    background-position: center;
+    mask-image: radial-gradient(ellipse at center, transparent 25%, #000 95%);
+    opacity: var(--hero-grid-opacity);
+  }
+
+  .home-hero::after {
+    --hero-pattern-size: clamp(12rem, 34vmin, 29rem);
+    --hero-pattern-blue: color-mix(in srgb, var(--dcr-color-primary) var(--hero-pattern-blue-strength), transparent);
+    --hero-pattern-pink: color-mix(in srgb, var(--dcr-color-pink) var(--hero-pattern-pink-strength), transparent);
+    --hero-pattern-line: color-mix(in srgb, var(--dcr-color-text) var(--hero-pattern-line-strength), transparent);
+    background:
+      radial-gradient(circle at center, transparent 55%, var(--hero-pattern-blue) 55.3% 56%, transparent 56.3%)
+        left -4rem bottom -7rem / var(--hero-pattern-size) var(--hero-pattern-size) no-repeat,
+      repeating-linear-gradient(135deg, var(--hero-pattern-line) 0 7px, transparent 7px 19px)
+        left 0 bottom 0 / clamp(5rem, 13vw, 14rem) clamp(2.5rem, 9vh, 6rem) no-repeat,
+      radial-gradient(circle, var(--hero-pattern-pink) 1.4px, transparent 1.8px)
+        right top / 8px 8px repeat;
+    mask-image:
+      radial-gradient(ellipse 29% 42% at 0% 100%, #000 4%, transparent 96%),
+      radial-gradient(ellipse 28% 32% at 100% 0%, #000 5%, transparent 95%);
+  }
+
+  :root:is([data-comfort='simple'], [data-contrast='high']) .home-hero {
+    background: var(--dcr-color-bg);
+  }
+
+  :root:is([data-comfort='simple'], [data-contrast='high']) .home-hero::before,
+  :root:is([data-comfort='simple'], [data-contrast='high']) .home-hero::after {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .home-hero::before,
+    .home-hero::after {
+      display: none;
+    }
   }
 
   .home-hero__stage {
@@ -63,7 +135,7 @@
     display: grid;
     justify-items: center;
     gap: clamp(0.85rem, 2vh, 1.5rem);
-    width: min(100%, max-content);
+    width: max-content;
     max-width: calc(100% - var(--dcr-page-gutter) * 2);
     margin-block: clamp(4rem, 12vh, 8rem);
     text-align: center;
@@ -139,17 +211,27 @@
 
   .home-hero__slot--one {
     --slot-entry: 118%;
+    --hero-symbol-accent: var(--dcr-color-primary-text);
+    --hero-symbol-on-accent: var(--dcr-color-on-primary);
     animation-delay: 120ms;
   }
 
   .home-hero__slot--two {
     --slot-entry: 0%;
+    --hero-symbol-accent: var(--dcr-color-violet-text);
+    --hero-symbol-on-accent: var(--dcr-color-on-violet);
     animation-delay: 220ms;
   }
 
   .home-hero__slot--three {
     --slot-entry: -118%;
+    --hero-symbol-accent: var(--dcr-color-pink-text);
+    --hero-symbol-on-accent: var(--dcr-color-on-pink);
     animation-delay: 320ms;
+  }
+
+  :root[data-theme='light'] .home-hero__slot--three {
+    --hero-symbol-on-accent: var(--dcr-color-contrast-light);
   }
 
   .home-hero__symbol {
@@ -195,8 +277,8 @@
   }
 
   .home-hero__symbol--grid {
-    background: var(--dcr-color-primary);
-    color: var(--dcr-color-on-primary);
+    background: var(--hero-symbol-accent);
+    color: var(--hero-symbol-on-accent);
   }
 
   .home-hero__symbol--grid::before,
@@ -222,7 +304,7 @@
     width: 100%;
     aspect-ratio: 1;
     border-radius: 50% 14% 50% 16%;
-    background: var(--dcr-color-contrast-dark);
+    background: var(--hero-symbol-accent);
     transform: rotate(45deg);
   }
 
@@ -236,80 +318,16 @@
     letter-spacing: -0.12em;
   }
 
-
-  .home-hero__slot--one .home-hero__symbol--grid {
-    background: var(--dcr-color-primary);
-    color: var(--dcr-color-on-primary);
-  }
-
-  .home-hero__slot--one .home-hero__symbol--cluster {
-    background: color-mix(in srgb, var(--dcr-color-pink) 88%, transparent);
-    color: var(--dcr-color-on-pink);
-  }
-
-  .home-hero__slot--one .home-hero__symbol--cluster i {
-    background: var(--dcr-color-on-pink);
-  }
-
   .home-hero__slot--one .home-hero__symbol--code {
-    background: var(--dcr-color-contrast-dark);
-    color: var(--dcr-color-lime);
-  }
-
-  .home-hero__slot--two .home-hero__symbol--cluster {
-    background: color-mix(in srgb, var(--dcr-color-lime) 86%, transparent);
-    color: var(--dcr-color-on-lime);
-  }
-
-  .home-hero__slot--two .home-hero__symbol--cluster i:nth-child(1),
-  .home-hero__slot--two .home-hero__symbol--cluster i:nth-child(4) {
-    background: var(--dcr-color-on-lime);
-  }
-
-  .home-hero__slot--two .home-hero__symbol--cluster i:nth-child(2) {
-    background: var(--dcr-color-primary);
-  }
-
-  .home-hero__slot--two .home-hero__symbol--cluster i:nth-child(3) {
-    background: var(--dcr-color-pink);
-  }
-
-  .home-hero__slot--two .home-hero__symbol--grid {
-    background: var(--dcr-color-violet);
-    color: var(--dcr-color-on-violet);
+    color: var(--dcr-color-lime-text-on-dark);
   }
 
   .home-hero__slot--two .home-hero__symbol--code {
-    background: var(--dcr-color-contrast-dark);
     color: var(--dcr-color-primary);
   }
 
   .home-hero__slot--three .home-hero__symbol--code {
-    background: var(--dcr-color-contrast-dark);
     color: var(--dcr-color-pink);
-  }
-
-  .home-hero__slot--three .home-hero__symbol--cluster {
-    background: color-mix(in srgb, var(--dcr-color-primary) 84%, transparent);
-    color: var(--dcr-color-on-primary);
-  }
-
-  .home-hero__slot--three .home-hero__symbol--cluster i:nth-child(1),
-  .home-hero__slot--three .home-hero__symbol--cluster i:nth-child(4) {
-    background: var(--dcr-color-on-primary);
-  }
-
-  .home-hero__slot--three .home-hero__symbol--cluster i:nth-child(2) {
-    background: var(--dcr-color-violet);
-  }
-
-  .home-hero__slot--three .home-hero__symbol--cluster i:nth-child(3) {
-    background: var(--dcr-color-lime);
-  }
-
-  .home-hero__slot--three .home-hero__symbol--grid {
-    background: var(--dcr-color-pink);
-    color: var(--dcr-color-on-pink);
   }
 
   .home-hero__service {

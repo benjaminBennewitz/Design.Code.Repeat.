@@ -30,7 +30,7 @@ aside {
   padding: clamp(1.5rem, 3vw, 3rem);
   border: 1px solid var(--dcr-color-border-strong);
   border-left: 5px solid var(--managed-accent);
-  background: var(--dcr-color-surface-solid);
+  background: color-mix(in srgb, var(--managed-accent) 8%, var(--dcr-color-surface-solid));
 }
 
 aside > div {
@@ -53,6 +53,9 @@ p {
 }
 
 a {
+  --dcr-action-bg: var(--managed-accent);
+  --dcr-action-fg: var(--managed-on-accent);
+  --dcr-action-border: var(--managed-accent);
   flex-shrink: 0;
   max-width: 100%;
   white-space: normal;
@@ -66,4 +69,9 @@ a {
     align-items: start;
     flex-direction: column;
   }
+}
+
+:host-context(:root[data-comfort='simple']) aside,
+:host-context(:root[data-contrast='high']) aside {
+  background: var(--dcr-color-surface-solid);
 }

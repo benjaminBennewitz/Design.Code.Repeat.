@@ -1,5 +1,7 @@
-dcr/
+Deign.Code.Repeat/
 ├── .angular/
+│   └── ...
+├── .vscode/
 │   └── ...
 ├── dist/
 │   └── ...
@@ -183,6 +185,7 @@ dcr/
 │   │   │   │   │   ├── _reference-track.scss
 │   │   │   │   │   ├── _section-surfaces.scss
 │   │   │   │   │   ├── _services.scss
+│   │   │   │   │   ├── _signature.scss
 │   │   │   │   │   └── _viewport-composition.scss
 │   │   │   │   ├── hero-claim-lines.data.ts
 │   │   │   │   ├── home-page.component.html
@@ -500,7 +503,6 @@ dcr/
 │   │   │   │   │   ├── 03--DCR-Beitrag--Work-Smarter.webp
 │   │   │   │   │   └── 04--DCR-Beitrag--Make-it-visible.webp
 │   │   │   │   ├── Cyber-Tech-Banner_Design.Code.Repeat.webp
-│   │   │   │   ├── david-halftone.webp
 │   │   │   │   ├── DCR-Logo-Horizontal.webp
 │   │   │   │   └── DCR-Logo-Vertikal.webp
 │   │   │   ├── projects/

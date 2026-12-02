@@ -1,10 +1,7 @@
 /* src/app/shared/brand-motif/brand-motif.component.ts */
-import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 
-/** Dekorative Varianten der ergänzenden Kampagnen-CI. */
-export type BrandMotifVariant = 'geometry' | 'sculpture';
-
-/** Kapselt die CI-Motive und pausiert ihre Bewegung außerhalb des sichtbaren Bereichs. */
+/** Kapselt die geometrischen CI-Motive und pausiert ihre Bewegung außerhalb des sichtbaren Bereichs. */
 @Component({
   selector: 'dcr-brand-motif',
   standalone: true,
@@ -13,14 +10,10 @@ export type BrandMotifVariant = 'geometry' | 'sculpture';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'aria-hidden': 'true',
-    '[attr.data-variant]': 'variant()',
     '[class.is-visible]': 'isVisible()',
   },
 })
 export class BrandMotifComponent {
-  /** Wählt zwischen geometrischer Dekoration und dem David-Motiv. */
-  readonly variant = input<BrandMotifVariant>('geometry');
-
   /** Aktiviert CSS-Animationen ausschließlich bei sichtbarem Host. */
   protected readonly isVisible = signal(false);
   private readonly hostRef = inject(ElementRef<HTMLElement>);

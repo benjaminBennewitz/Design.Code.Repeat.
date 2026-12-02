@@ -106,6 +106,33 @@
   transition: transform 350ms var(--dcr-ease-out);
 }
 
+/* ==========================================================================
+   Integrierte CI-Flächen
+   ========================================================================== */
+.home-capabilities__item:is([data-service='softwareentwicklung'], [data-service='ui-ux-design'])::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 100% 0, #000 0%, transparent 42%);
+  opacity: .30;
+}
+
+.home-capabilities__item[data-service='softwareentwicklung']::after {
+  background:
+    linear-gradient(color-mix(in srgb, var(--dcr-color-lime-text) 40%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, color-mix(in srgb, var(--dcr-color-lime-text) 40%, transparent) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+.home-capabilities__item[data-service='ui-ux-design']::after {
+  background: radial-gradient(circle, color-mix(in srgb, var(--dcr-color-pink-text) 50%, transparent) 1.4px, transparent 1.8px) top right / 10px 10px;
+}
+
+:root:is([data-comfort='simple'], [data-contrast='high']) .home-capabilities__item:is([data-service='softwareentwicklung'], [data-service='ui-ux-design'])::after {
+  display: none;
+}
+
 .home-capabilities__top {
   display: flex;
   align-items: center;

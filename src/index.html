@@ -41,7 +41,7 @@
       box-sizing: border-box;
       padding: clamp(1.25rem, 3vw, 3rem);
       overflow: hidden;
-      background: #080808;
+      background: #0b0d0f;
       color: #fff;
       opacity: 1;
       visibility: visible;
@@ -50,10 +50,10 @@
       position: absolute;
       inset: 0;
       content: '';
-      background: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-      background-size: 12.5% 12.5%;
-      opacity: .45;
-      transform: scale(1.08);
+      background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: .25;
+      transform: scale(1.03);
       animation: dcr-loader-grid 3s ease-out forwards;
       pointer-events: none;
     }
@@ -71,108 +71,56 @@
     .site-loader__footer > div:last-child { display: flex; gap: 1rem; justify-content: space-between; }
     .site-loader__core {
       position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      justify-items: center;
-      gap: clamp(.5rem, 1.5vh, 1rem);
-      min-width: 0;
-      min-height: 0;
-      width: 100%;
-    }
-    .site-loader__stage {
-      position: relative;
+      z-index: 1;
       display: grid;
       place-items: center;
-      width: 100%;
+      min-width: 0;
       min-height: 0;
       container-type: size;
-      perspective: 1100px;
-      isolation: isolate;
     }
-    .site-loader__stage::before {
-      position: absolute;
-      z-index: -1;
-      width: min(53vh, 76vw);
-      aspect-ratio: 1;
-      content: '';
-      border: 1px solid rgba(103,162,255,.35);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(103,162,255,.18) 1px, transparent 1.5px) 0 0 / 8px 8px;
-      mask-image: radial-gradient(circle, transparent 12%, #000 68%, transparent 76%);
-    }
-    .site-loader__figure {
-      position: relative;
-      width: min(88vw, 54.96svh);
-      width: min(88cqw, 78.52cqh, 54.96svh);
-      aspect-ratio: 720 / 917;
-      margin: 0;
-      transform-origin: center;
-      animation: dcr-loader-turn 3s cubic-bezier(.22,1,.36,1) both;
-    }
-    .site-loader__figure img,
-    .site-loader__censor {
+    .site-loader__art {
       display: block;
-      width: 100%;
+      width: min(100%, 70rem);
       height: 100%;
-    }
-    .site-loader__figure img { object-fit: contain; }
-    .site-loader__censor {
-      position: absolute;
-      inset: 0;
+      max-height: 70svh;
+      transform: scale(.7);
       overflow: visible;
-      color: #ff008e;
-      pointer-events: none;
+      --loader-blue: #67a2ff;
+      --loader-pink: #ff4ca5;
+      --loader-lime: #adff2f;
+      --loader-cyan: #00dbe9;
     }
-    .site-loader__stroke { transform: translateY(-10px); }
-    .site-loader__stroke--second { transform: translateY(10px); }
-    .site-loader__glitch {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .site-loader__glitch--upper { animation: dcr-loader-glitch-upper 1.15s steps(1, end) infinite; }
-    .site-loader__glitch--lower { animation: dcr-loader-glitch-lower 1.45s steps(1, end) infinite; }
-    .site-loader__glitch--signal { animation: dcr-loader-glitch-signal 1.7s steps(1, end) infinite; }
-    .site-loader__wordmark {
-      margin: 0;
-      color: #fff;
-      font: 900 clamp(1.05rem, 4vw, 3rem)/1 Impact, 'Arial Black', sans-serif;
-      letter-spacing: -.025em;
-      white-space: nowrap;
-    }
-    .site-loader__wordmark span { color: #ff008e; }
+    .site-loader__spin,
+    .site-loader__counter,
+    .site-loader__symbol { transform-origin: 250px 130px; }
+    .site-loader__spin { animation: dcr-loader-spin 12s linear infinite; }
+    .site-loader__counter { animation: dcr-loader-spin 9s linear infinite reverse; }
+    .site-loader__symbol { animation: dcr-loader-core 4s cubic-bezier(.65,0,.35,1) infinite; }
+    .site-loader__scan { animation: dcr-loader-scan 3s ease-in-out infinite; }
     .site-loader__footer { display: grid; gap: .75rem; }
     .site-loader__progress { height: .45rem; overflow: hidden; background: rgba(255,255,255,.2); }
     .site-loader__progress span { display: block; width: 100%; height: 100%; background: #67a2ff; transform: scaleX(0); transform-origin: left; animation: dcr-loader-progress 3s linear forwards; }
 
-    @keyframes dcr-loader-progress { to { transform: scaleX(1); } }
-    @keyframes dcr-loader-grid { to { opacity: .16; transform: scale(1); } }
-    @keyframes dcr-loader-turn {
-      0% { transform: translateY(2%) rotateY(-12deg) rotateZ(-2deg) scale(.96); }
-      43% { transform: translateY(-1%) rotateY(9deg) rotateZ(1deg) scale(1); }
-      100% { transform: none; }
+    @keyframes dcr-loader-progress {
+      0% { transform: scaleX(0); }
+      20% { transform: scaleX(.31); }
+      45% { transform: scaleX(.42); }
+      67% { transform: scaleX(.78); }
+      84% { transform: scaleX(.87); }
+      100% { transform: scaleX(1); }
     }
-    @keyframes dcr-loader-glitch-upper {
-      0%, 100% { opacity: .9; transform: translateX(-8px); }
-      17% { opacity: .9; transform: translate(22px, -4px); }
-      35% { opacity: .9; transform: translate(-17px, 2px); }
-      58% { opacity: .9; transform: translate(7px, -3px); }
-      79% { opacity: .9; transform: translateX(-22px); }
+    @keyframes dcr-loader-grid { to { opacity: .12; transform: scale(1); } }
+    @keyframes dcr-loader-spin { to { transform: rotate(360deg); } }
+    @keyframes dcr-loader-core {
+      0% { transform: rotate(0) scale(.8); }
+      25% { transform: rotate(90deg) scale(1); }
+      50% { transform: rotate(180deg) scale(.8); }
+      75% { transform: rotate(270deg) scale(1); }
+      100% { transform: rotate(360deg) scale(.8); }
     }
-    @keyframes dcr-loader-glitch-lower {
-      0%, 100% { opacity: .85; transform: translateX(10px); }
-      21% { opacity: .85; transform: translate(-24px, 3px); }
-      43% { opacity: .85; transform: translateX(18px); }
-      65% { opacity: .85; transform: translate(-8px, -3px); }
-      84% { opacity: .85; transform: translate(27px, 2px); }
-    }
-    @keyframes dcr-loader-glitch-signal {
-      0%, 100% { opacity: .8; transform: translateX(6px); }
-      19% { opacity: .8; transform: translateX(-14px); }
-      39% { opacity: .8; transform: translate(18px, 4px); }
-      61% { opacity: .8; transform: translateX(-5px); }
-      82% { opacity: .8; transform: translate(-20px, -2px); }
+    @keyframes dcr-loader-scan {
+      0%, 100% { transform: translateY(-28px); opacity: .2; }
+      50% { transform: translateY(25px); opacity: .55; }
     }
 
     @media (max-width: 680px), (max-height: 550px) {
@@ -181,18 +129,22 @@
     @media (max-width: 680px) {
       .site-loader__meta span:last-child,
       .site-loader__footer > div:last-child span:last-child { display: none; }
+      .site-loader__art { width: 100%; }
     }
 
-    :root:is([data-motion='reduced'], [data-motion='off'], [data-comfort='simple'], [data-contrast='high']) .site-loader :is(.site-loader__figure, .site-loader__glitch, .site-loader__progress span),
+    :root:is([data-motion='reduced'], [data-motion='off'], [data-comfort='simple'], [data-contrast='high']) .site-loader :is(.site-loader__spin, .site-loader__counter, .site-loader__symbol, .site-loader__scan, .site-loader__progress span),
     :root:is([data-motion='reduced'], [data-motion='off'], [data-comfort='simple'], [data-contrast='high']) .site-loader::before {
       animation: none;
     }
     :root:is([data-motion='reduced'], [data-motion='off'], [data-comfort='simple'], [data-contrast='high']) .site-loader__progress span { transform: none; }
-    :root:is([data-comfort='simple'], [data-contrast='high']) .site-loader__stage::before { display: none; }
-    :root:is([data-color-vision='deuteranopia'], [data-color-vision='protanopia'], [data-color-vision='tritanopia'], [data-color-vision='achromatopsia']) .site-loader__censor { color: var(--dcr-color-pink, #fff); }
+    :root:is([data-comfort='simple'], [data-contrast='high']) .site-loader::before,
+    :root:is([data-comfort='simple'], [data-contrast='high']) .site-loader__decoration { display: none; }
+    :root:is([data-contrast='high'], [data-color-vision='deuteranopia'], [data-color-vision='protanopia'], [data-color-vision='tritanopia'], [data-color-vision='achromatopsia']) .site-loader {
+      filter: grayscale(1);
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .site-loader :is(.site-loader__figure, .site-loader__glitch, .site-loader__progress span),
+      .site-loader :is(.site-loader__spin, .site-loader__counter, .site-loader__symbol, .site-loader__scan, .site-loader__progress span),
       .site-loader::before { animation: none; }
       .site-loader__progress span { transform: none; }
     }
@@ -203,32 +155,30 @@
 
   <div id="dcr-site-loader" class="site-loader" role="status" aria-live="polite" aria-busy="true" aria-label="Website wird geladen">
     <div class="site-loader__meta" aria-hidden="true">
-      <span>B² // DESIGN. CODE. REPEAT.</span>
-      <span>SYSTEMSTART</span>
+      <span>SYSTEM INITIALIZATION</span>
+      <span>STATUS: LOADING</span>
     </div>
 
     <div class="site-loader__core" aria-hidden="true">
-      <div class="site-loader__stage">
-        <figure class="site-loader__figure">
-          <img src="assets/images/ci/david-halftone.webp" width="720" height="917" alt="" decoding="async" fetchpriority="high">
-          <svg class="site-loader__censor" viewBox="0 0 720 917" focusable="false" aria-hidden="true">
-            <g fill="currentColor">
-              <path class="site-loader__stroke" d="M218 268L240 263 261 268 285 264 323 267 348 262 382 267 420 263 452 266 492 261 526 270 521 296 490 291 461 296 427 292 399 297 357 292 325 297 288 292 256 297 219 291Z" />
-              <path class="site-loader__stroke site-loader__stroke--second" d="M222 268L257 264 292 268 320 265 352 270 390 264 422 268 462 263 493 268 526 264 527 291 497 297 467 291 436 296 403 292 372 297 340 293 306 296 276 292 245 297 218 290Z" />
-              <g class="site-loader__glitch site-loader__glitch--upper">
-                <path d="M199 252H489V262H199ZM191 268H211V278H191ZM536 249H550V263H536Z" />
-              </g>
-              <g class="site-loader__glitch site-loader__glitch--lower">
-                <path d="M236 278H554V288H236ZM207 307H455V317H207ZM517 297H545V307H517Z" />
-              </g>
-              <g class="site-loader__glitch site-loader__glitch--signal">
-                <path d="M261 270H510V274H261ZM211 293H403V297H211Z" fill="#00dbe9" />
-              </g>
-            </g>
-          </svg>
-        </figure>
-      </div>
-      <p class="site-loader__wordmark">DESIGN.CODE.REPEAT<span>.</span></p>
+      <svg class="site-loader__art" viewBox="0 0 500 260" focusable="false" aria-hidden="true">
+        <circle cx="250" cy="130" r="95" fill="none" stroke="#aaa" stroke-opacity=".2" />
+        <g class="site-loader__spin">
+          <path d="M250 36A94 94 0 0 1 344 130" fill="none" stroke="var(--loader-blue)" stroke-width="15" />
+          <path d="M250 224A94 94 0 0 1 156 130" fill="none" stroke="var(--loader-pink)" stroke-width="15" />
+          <path d="M250 26A104 104 0 0 0 146 130" fill="none" stroke="var(--loader-lime)" stroke-width="2" stroke-dasharray="30 8 3 8" />
+        </g>
+        <g class="site-loader__counter">
+          <rect x="198" y="78" width="104" height="104" fill="none" stroke="#fff" stroke-opacity=".5" transform="rotate(45 250 130)" />
+        </g>
+        <g class="site-loader__symbol">
+          <rect x="215" y="95" width="70" height="70" rx="3" fill="var(--loader-blue)" transform="rotate(45 250 130)" />
+          <path d="M250 105V155M225 130H275" stroke="#0b0d0f" stroke-width="11" />
+        </g>
+        <g class="site-loader__scan site-loader__decoration">
+          <path d="M125 130H375" stroke="var(--loader-cyan)" stroke-opacity=".65" />
+          <rect x="175" y="131" width="40" height="3" fill="var(--loader-pink)" />
+        </g>
+      </svg>
     </div>
 
     <div class="site-loader__footer" aria-hidden="true">
