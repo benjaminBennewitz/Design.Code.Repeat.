@@ -2,6 +2,11 @@
 import { ManagedServiceContent } from '../managed-service.models';
 
 export const CARE_DE: ManagedServiceContent = {
+  seo: {
+    title: "Website-Wartung & technische Betreuung | Design. Code. Repeat.",
+    description: "Persönliche Website-Wartung, technische Checks, Bugfixes und Weiterentwicklung. Planbare Betreuung für bestehende Websites und Anwendungen.",
+    keywords: ["Website-Wartung", "Website betreuen lassen", "technische Betreuung"],
+  },
   back: "Alle Leistungen",
   priceLabel: "Dein Preisrahmen",
   priceNote: "Der genannte Preis gibt dir eine erste Orientierung. Vor der Beauftragung klären wir den Umfang und halten enthaltene Leistungen sowie einmalige und laufende Kosten nachvollziehbar fest.",

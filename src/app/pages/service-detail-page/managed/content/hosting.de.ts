@@ -2,6 +2,11 @@
 import { ManagedServiceContent } from '../managed-service.models';
 
 export const HOSTING_DE: ManagedServiceContent = { // Kundeninformationen zur persönlich betreuten Hosting-Leistung.
+  seo: {
+    title: 'Managed Hosting & Serverbetreuung | Design. Code. Repeat.',
+    description: 'Betreutes Webhosting mit Deployment, SSL, Monitoring, Backups und technischer Administration. Serverstandort Nürnberg, persönliche Betreuung.',
+    keywords: ['Managed Hosting', 'betreutes Webhosting', 'Serverbetreuung'],
+  },
   back: 'Alle Leistungen',
   eyebrow: 'Managed Hosting / persönlich betreut',
   headline: 'Dein Projekt. Meine Verantwortung für die Technik.',

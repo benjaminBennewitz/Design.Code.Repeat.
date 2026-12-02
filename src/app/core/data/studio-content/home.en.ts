@@ -7,15 +7,15 @@ import type { StudioContent } from '../../models/studio.models';
 export const EN_HOME_CONTENT: Pick<StudioContent, 'home'> = {
   home: {
     seo: {
-      title: 'Design. Code. Repeat. | Web Development, Software & Design',
+      title: 'Web Design in Mönchengladbach | Design. Code. Repeat.',
       description:
-        'Websites, custom web applications, UI/UX, maintenance and managed hosting in a technically clean, personally managed studio setup.',
+        'Web design, custom software, graphic design and hosting from Mönchengladbach, Germany. Personal advice and reliable technical support.',
       keywords: ['web development', 'Angular', 'Django', 'web applications', 'UI UX design', 'managed hosting'],
     },
     hero: {
       eyebrow: 'studio.system // online',
       title: 'Digital products that do more than look good. They get work done.',
-      lead: 'Web development, custom software and design with one clear principle: understand the problem, build the system cleanly, operate the result for the long term.',
+      lead: 'Web development, custom software and graphic design from Mönchengladbach. One clear principle: understand the problem, build the system cleanly, operate the result for the long term.',
       primaryCta: 'Explore services',
       secondaryCta: 'Discuss a project',
       status: ['angular_22=ready', 'django=available', 'accessibility=baseline', 'hosting=managed'],

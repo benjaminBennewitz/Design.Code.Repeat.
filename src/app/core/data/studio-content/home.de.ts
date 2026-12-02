@@ -7,9 +7,9 @@ import type { StudioContent } from '../../models/studio.models';
 export const DE_HOME_CONTENT: Pick<StudioContent, 'home'> = {
   home: {
     seo: {
-      title: 'Design. Code. Repeat. | Webentwicklung, Software & Design',
+      title: 'Webdesign Mönchengladbach | Design. Code. Repeat.',
       description:
-        'Websites, individuelle Webanwendungen, UI/UX, Wartung und Managed Hosting aus einer technisch sauberen, persönlich betreuten Studio-Struktur.',
+        'Individuelles Webdesign, Softwareentwicklung, Grafikdesign und Hosting aus Mönchengladbach. Persönliche Beratung und technische Betreuung aus einer Hand.',
       keywords: [
         'Webentwicklung',
         'Angular',
@@ -23,7 +23,7 @@ export const DE_HOME_CONTENT: Pick<StudioContent, 'home'> = {
     hero: {
       eyebrow: 'studio.system // online',
       title: 'Digitale Produkte, die nicht nur gut aussehen, sondern Arbeit erledigen.',
-      lead: 'Webentwicklung, individuelle Software und Design mit einem klaren Prinzip: Problem verstehen, System sauber bauen, Ergebnis langfristig betreiben.',
+      lead: 'Webentwicklung, individuelle Software und Grafikdesign aus Mönchengladbach. Mein Prinzip: Problem verstehen, System sauber bauen, Ergebnis langfristig betreiben.',
       primaryCta: 'Leistungen ansehen',
       secondaryCta: 'Projekt besprechen',
       status: ['angular_22=ready', 'django=available', 'accessibility=baseline', 'hosting=managed'],

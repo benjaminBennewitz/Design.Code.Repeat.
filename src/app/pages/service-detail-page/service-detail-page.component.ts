@@ -89,7 +89,7 @@ export class ServiceDetailPageComponent {
       description: service.summary,
       keywords: [service.title, ...service.features.slice(0, 4)],
     };
-    this.seoService.setPage(seo, `/leistungen/${service.slug}`);
+    this.seoService.setPage(seo, `/leistungen/${service.slug}`, 'website', undefined, service);
   }
 
 }

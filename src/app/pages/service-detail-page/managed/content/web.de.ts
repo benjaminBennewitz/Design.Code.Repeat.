@@ -126,8 +126,8 @@ export const WEB_DE: ManagedServiceContent = {
     }
   ],
   seo: {
-    title: "Webentwicklung & WordPress-Websites | Design. Code. Repeat.",
-    description: "WordPress-Websites und individuelle Webentwicklung: klare Gestaltung, responsive Umsetzung, SEO-Grundlagen und persönliche Betreuung. Projekte ab 500 €.",
+    title: "Website erstellen lassen ab 500 € | Design. Code. Repeat.",
+    description: "Individuelle Websites und WordPress für Unternehmen, Selbstständige und Vereine. Responsive Webentwicklung, SEO-Grundlagen und persönliche Betreuung ab 500 €.",
     keywords: [
       "Webentwicklung",
       "WordPress-Websites",

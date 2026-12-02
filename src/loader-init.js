@@ -6,6 +6,7 @@ class StartupLoader {
   root = document.documentElement; // Dokumentwurzel mit Lade- und Sichtbarkeitsklassen.
   minimumElapsed = false; // Freigabe nach der bestehenden Mindestdauer.
   appReady = false; // Freigabe nach erfolgreichem Angular-Bootstrap.
+  watchdog = null; // Verhindert einen dauerhaft blockierenden Loader bei Startfehlern.
   finishing = false; // Schutz vor mehrfacher Freigabe der Anwendung.
 
   /** Startet Mindestdauer und einmalige Beobachtung des Angular-Bootstraps. */
@@ -15,8 +16,30 @@ class StartupLoader {
       return;
     }
     this.restoreAccessibilityPreferences();
+    if (!this.shouldShowIntro()) {
+      this.revealApp();
+      return;
+    }
+    this.root.classList.add('dcr-initial-load', 'dcr-app-hidden');
     window.addEventListener('dcr:app-ready', this.handleAppReady.bind(this), { once: true });
     window.setTimeout(this.handleMinimumElapsed.bind(this), 3000);
+    this.watchdog = window.setTimeout(this.revealApp.bind(this), 12000);
+  }
+
+  /** Zeigt das dekorative Intro nur beim ersten regulären Startseitenbesuch pro Tab-Sitzung. */
+  shouldShowIntro() {
+    if (window.location.pathname !== '/' || window.location.hash) return false;
+    const { motion, comfort, contrast } = this.root.dataset;
+    if (motion === 'reduced' || motion === 'off' || comfort === 'simple' || contrast === 'high'
+      || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+    try {
+      if (window.sessionStorage.getItem('dcr-intro-seen') === '1') return false;
+      window.sessionStorage.setItem('dcr-intro-seen', '1');
+      return true;
+    } catch {
+      // Ohne SessionStorage keine erzwungene Wartezeit bei jedem erneuten Aufruf.
+      return false;
+    }
   }
 
   /** Übernimmt gespeicherte Motion- und Darstellungspräferenzen bereits vor dem Angular-Start. */
@@ -90,7 +113,9 @@ class StartupLoader {
 
   /** Macht die Anwendung sichtbar und entfernt den abgeschlossenen Loader. */
   revealApp() {
-    this.root.classList.remove('dcr-app-hidden');
+    window.clearTimeout(this.watchdog);
+    this.finishing = true;
+    this.root.classList.remove('dcr-initial-load', 'dcr-app-hidden');
     this.loader.setAttribute('aria-hidden', 'true');
     this.loader.setAttribute('aria-busy', 'false');
     this.loader.remove();

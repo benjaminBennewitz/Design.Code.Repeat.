@@ -55,7 +55,7 @@ export class ShopSupportComponent {
       this.form.patchValue({ type, product: product?.slug ?? '', version: product && /^[a-zA-Z0-9._-]{1,40}$/.test(version) ? version : SHOP_PACKAGES[product?.slug ?? '']?.version ?? '' });
       this.draft.set('');
     });
-    effect(() => this.seo.setPage({ title: `${this.ui().title} | DCR//TOOLS`, description: this.ui().intro, keywords: [] }, '/shop/support'));
+    effect(() => this.seo.setPage({ title: `${this.ui().title} | DCR//TOOLS`, description: this.ui().intro, keywords: [] }, '/shop/support', 'website', 'noindex, follow'));
   }
 
   /** Ergänzt die bekannte Paketversion bei einem manuellen Produktwechsel. */

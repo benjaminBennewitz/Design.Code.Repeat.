@@ -57,9 +57,9 @@ export const DE_STUDIO_CONTENT: Pick<StudioContent, 'studioPage'> = {
       cta: 'Kundenprojekte entdecken',
     },
     seo: {
-      title: 'Studio | Design. Code. Repeat.',
+      title: 'Webentwickler in Mönchengladbach | Design. Code. Repeat.',
       description:
-        'Design. Code. Repeat. verbindet Full-Stack-Webentwicklung, UI/UX, Design und technische Betreuung in einer persönlichen Studio-Struktur.',
+        'Persönliches Webstudio in Mönchengladbach für Full-Stack-Webentwicklung, UI/UX, Grafikdesign und technische Betreuung. Lerne den Entwickler hinter DCR kennen.',
       keywords: ['Webstudio Mönchengladbach', 'Full Stack Developer', 'Grafikdesign', 'Angular Django'],
     },
     heading: {

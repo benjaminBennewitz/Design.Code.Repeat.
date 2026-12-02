@@ -2,6 +2,11 @@
 import { ManagedServiceContent } from '../managed-service.models';
 
 export const EMAIL_DE: ManagedServiceContent = { // Kundeninformationen zur ergänzenden E-Mail-Einrichtung und Betreuung.
+  seo: {
+    title: 'Geschäftliche E-Mail unter eigener Domain | Design. Code. Repeat.',
+    description: 'Geschäftliche E-Mail-Adressen unter eigener Domain, Postfächer, Aliase und technische Einrichtung als Ergänzung zur Website- und Hosting-Betreuung.',
+    keywords: ['geschäftliche E-Mail', 'E-Mail eigene Domain', 'E-Mail Betreuung'],
+  },
   back: 'Alle Leistungen',
   eyebrow: 'E-Mail / betreute Zusatzleistung',
   headline: 'Deine Domain. Deine Adresse. Persönlich eingerichtet.',

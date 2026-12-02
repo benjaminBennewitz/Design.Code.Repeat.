@@ -153,8 +153,8 @@ export const SOFTWARE_DE: ManagedServiceContent = {
     }
   ],
   seo: {
-    title: "Individuelle Software, Linux & Serversysteme | Design. Code. Repeat.",
-    description: "Webanwendungen und interne Tools mit Angular, Django, PostgreSQL, Redis und Celery. Eigene Linux-Server und VMs passend zum Projekt. Ab 1.650 €.",
+    title: "Individuelle Softwareentwicklung | Design. Code. Repeat.",
+    description: "Maßgeschneiderte Webanwendungen, interne Tools, Dashboards und Automatisierungen für Unternehmen. Individuelle Softwareprojekte ab 1.650 €.",
     keywords: [
       "individuelle Softwareentwicklung",
       "Linux-Serversysteme",

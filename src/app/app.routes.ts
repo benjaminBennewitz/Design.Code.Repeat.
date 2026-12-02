@@ -4,6 +4,7 @@
  */
 
 import { Routes } from '@angular/router';
+import { DE_SERVICES_CONTENT } from './core/data/studio-content/services.de';
 
 /** Öffentliche Routen. */
 export const routes: Routes = [
@@ -30,7 +31,10 @@ export const routes: Routes = [
       )
   },
   {
-    path: 'leistungen/:slug', loadComponent:
+    path: 'leistungen/:slug',
+    pathMatch: 'full',
+    canMatch: [(_route, segments) => DE_SERVICES_CONTENT.services.some(service => service.slug === segments[1]?.path)],
+    loadComponent:
       /** Lädt die Seitenkomponente erst bei Aufruf der zugehörigen Route. */
       () => import('./pages/service-detail-page/service-detail-page.component').then(
         /**
@@ -86,6 +90,7 @@ export const routes: Routes = [
   },
   {
     path: 'shop',
+    data: { seoIndex: false },
     /** Lädt den Produktkatalog und dessen Unterseiten bei Bedarf. */
     loadChildren: () => import('./pages/shop/shop.routes').then(module => module.SHOP_ROUTES),
   },
@@ -118,7 +123,9 @@ export const routes: Routes = [
       )
   },
   {
-    path: 'danke', loadComponent:
+    path: 'danke',
+    data: { seoIndex: false },
+    loadComponent:
       /** Lädt die Seitenkomponente erst bei Aufruf der zugehörigen Route. */
       () => import('./pages/thank-you-page/thank-you-page.component').then(
         /**

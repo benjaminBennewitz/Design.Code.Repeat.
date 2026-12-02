@@ -2,6 +2,11 @@
 import { ManagedServiceContent } from '../managed-service.models';
 
 export const DESIGN_DE: ManagedServiceContent = {
+  seo: {
+    title: "Grafikdesign & UI/UX | Design. Code. Repeat.",
+    description: "Grafikdesign, digitale Medien, UI/UX und Designsysteme aus Mönchengladbach. Individuelle Gestaltung für konsistente und verständliche digitale Auftritte.",
+    keywords: ["Grafikdesign Mönchengladbach", "UI UX Design", "Designsysteme"],
+  },
   back: "Alle Leistungen",
   priceLabel: "Dein Preisrahmen",
   priceNote: "Der genannte Preis gibt dir eine erste Orientierung. Vor der Beauftragung klären wir den Umfang und halten enthaltene Leistungen sowie einmalige und laufende Kosten nachvollziehbar fest.",

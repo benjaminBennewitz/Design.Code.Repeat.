@@ -15,6 +15,8 @@ function registerSeoTests(): void {
   it('setzt routenabhängige Metadaten und sprachabhängige strukturierte Daten', expectPageMetadata);
   it('aktualisiert Canonical und JSON-LD ohne doppelte Elemente', expectRepeatedPageUpdate);
   it('setzt für Systemseiten die bestehende noindex-Regel', expectSystemPage);
+  it('verknüpft Leistungsdaten, Breadcrumbs und Social-Bilder', expectServiceSchema);
+  it('entfernt Indexierungsdaten für Shop-Vorschauen', expectShopPreview);
   it('behält den aktiven SEO-Titel während eines versteckten Tabs', expectHiddenTabTitle);
 }
 
@@ -33,10 +35,10 @@ function cleanUpSeoTest(): void {
 
 /** Prüft Social-Metadaten, Seitentitel und Sprache der kontrollierten JSON-LD-Ausgabe. */
 function expectPageMetadata(): void {
-  TestBed.inject(SeoService).setPage(page, '/referenzen/test', 'article');
+  TestBed.inject(SeoService).setPage(page, '/referenzen/test', 'article', 'index, follow');
   expect(seoDocument.title).toBe(page.title);
   expect(seoDocument.querySelector<HTMLMetaElement>('meta[name="description"]')?.content).toBe(page.description);
-  expect(seoDocument.querySelector<HTMLMetaElement>('meta[name="keywords"]')?.content).toBe('Studio, Test');
+  expect(seoDocument.querySelector('meta[name="keywords"]')).toBeNull();
   expect(seoDocument.querySelector<HTMLMetaElement>('meta[property="og:type"]')?.content).toBe('article');
   expect(seoDocument.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.content).toBe(page.title);
   expect(readStructuredPage()).toMatchObject({ '@type': 'WebPage', name: page.title, inLanguage: 'en' });
@@ -53,12 +55,12 @@ function expectRepeatedPageUpdate(): void {
    * SEO-Service für zwei aufeinanderfolgende Seitenaktualisierungen.
    */
   const service = TestBed.inject(SeoService);
-  service.setPage(page, '/erste');
+  service.setPage(page, '/erste', 'website', 'index, follow');
   /**
    * Bereits erzeugtes JSON-LD-Element vor der nächsten Routenaktualisierung.
    */
   const originalScript = seoDocument.getElementById('dcr-structured-data');
-  service.setPage({ ...page, title: 'Zweite Seite' }, '/zweite');
+  service.setPage({ ...page, title: 'Zweite Seite' }, '/zweite/?utm_source=test#abschnitt', 'website', 'index, follow');
   expect(seoDocument.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
   expect(seoDocument.querySelectorAll('#dcr-structured-data')).toHaveLength(1);
   expect(seoDocument.getElementById('dcr-structured-data')).toBe(originalScript);
@@ -68,10 +70,41 @@ function expectRepeatedPageUpdate(): void {
 
 /** Prüft die bestehenden Metadaten einer nicht indexierbaren Systemseite. */
 function expectSystemPage(): void {
-  TestBed.inject(SeoService).setNoIndex('Danke', 'Anfrage angekommen', '/danke');
+  const service = TestBed.inject(SeoService);
+  service.setPage(page, '/erste', 'article', 'index, follow');
+  service.setNoIndex('Danke', 'Anfrage angekommen', '/danke');
   expect(seoDocument.title).toBe('Danke');
   expect(seoDocument.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content).toBe('noindex, nofollow');
-  expect(seoDocument.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toMatch(/\/danke$/);
+  expect(seoDocument.querySelector('link[rel="canonical"]')).toBeNull();
+  expect(seoDocument.getElementById('dcr-structured-data')).toBeNull();
+  expect(seoDocument.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.content).toBe('Danke');
+  expect(seoDocument.querySelector<HTMLMetaElement>('meta[property="og:type"]')?.content).toBe('website');
+  service.setPage(page, '/erste', 'website', 'index, follow');
+  expect(seoDocument.getElementById('dcr-structured-data')).not.toBeNull();
+}
+
+/** Prüft die verknüpften Entitäten und das passende Social-Media-Bild einer Leistung. */
+function expectServiceSchema(): void {
+  TestBed.inject(SeoService).setPage(page, '/leistungen/softwareentwicklung', 'website', 'index, follow', {
+    title: 'Softwareentwicklung', summary: 'Individuelle Anwendungen',
+  });
+  const data = JSON.parse(seoDocument.getElementById('dcr-structured-data')!.textContent!);
+  expect(data.map((item: Record<string, unknown>) => item['@type'])).toEqual([
+    'Organization', 'WebPage', 'WebSite', 'Service', 'BreadcrumbList',
+  ]);
+  expect(data[3].provider['@id']).toBe(data[0]['@id']);
+  expect(data[1].mainEntity['@id']).toBe(data[3]['@id']);
+  expect(data[4].itemListElement).toHaveLength(3);
+  expect(seoDocument.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.content).toMatch(/software\.jpg$/);
+}
+
+/** Verhindert veraltete strukturierte Daten und Canonicals bei Shop-Vorschauen. */
+function expectShopPreview(): void {
+  const service = TestBed.inject(SeoService);
+  service.setPage(page, '/erste', 'website', 'index, follow');
+  service.setPage(page, '/shop/support', 'website', 'noindex, follow');
+  expect(seoDocument.querySelector('link[rel="canonical"]')).toBeNull();
+  expect(seoDocument.getElementById('dcr-structured-data')).toBeNull();
 }
 
 /** Prüft den Rückkehrhinweis und die Wiederherstellung eines währenddessen geänderten SEO-Titels. */
