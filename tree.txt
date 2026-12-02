@@ -489,6 +489,15 @@ dcr/
 │   │   │   ├── material-symbols-outlined-latin-fill-normal.woff2
 │   │   │   └── README.md
 │   │   ├── images/
+│   │   │   ├── ci/
+│   │   │   │   ├── beitrag/
+│   │   │   │   │   ├── 01--DCR-Beitrag--Vorstellung.webp
+│   │   │   │   │   ├── 02--DCR-Beitrag--Website-Check.webp
+│   │   │   │   │   ├── 03--DCR-Beitrag--Work-Smarter.webp
+│   │   │   │   │   └── 04--DCR-Beitrag--Make-it-visible.webp
+│   │   │   │   ├── Cyber-Tech-Banner_Design.Code.Repeat.webp
+│   │   │   │   ├── DCR-Logo-Horizontal.webp
+│   │   │   │   └── DCR-Logo-Vertikal.webp
 │   │   │   ├── projects/
 │   │   │   │   ├── carly-managed/
 │   │   │   │   │   └── dashboard.webp
