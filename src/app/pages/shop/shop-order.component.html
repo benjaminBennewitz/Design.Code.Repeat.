@@ -10,14 +10,8 @@
     <div class="shop-transaction-grid">
       <section class="shop-panel shop-order">
         <p>{{ ui().demo }}</p>
-        <label class="shop-field shop-demo-select">
-          {{ ui().statusControls }}
-          <select #statusSelect (change)="changeStatus(statusSelect.value)">
-            @for (option of statuses; track option) {
-              <option [value]="option" [selected]="status() === option">{{ ui()[option] }}</option>
-            }
-          </select>
-        </label>
+        <dcr-select-field class="shop-demo-select" controlId="shop-order-state" [label]="ui().statusControls"
+          [options]="statusOptions()" [selection]="status()" (selectionChange)="changeStatus($event)" />
         <h2 aria-live="polite">{{ ui()[status()] }}</h2>
 
         @switch (status()) {
@@ -55,7 +49,11 @@
 
       <aside class="shop-panel shop-summary" [style.--shop-accent]="item.accent">
         <h2>{{ ui().summary }}</h2>
-        <img [src]="image(item)" width="960" height="640" alt="">
+        @if (item.icon; as icon) {
+          <dcr-shop-icon-cover [code]="item.code" [icon]="icon" [label]="ui()[item.category]" />
+        } @else {
+          <img [src]="image(item)" width="960" height="640" alt="">
+        }
         <h3>{{ item.name[language()] }}</h3>
         <p>{{ ui().orderReference }} · <strong>{{ reference }}</strong></p>
         <div class="shop-total"><span>{{ ui().total }}</span><strong>{{ price(item.cents, language()) }}</strong></div>

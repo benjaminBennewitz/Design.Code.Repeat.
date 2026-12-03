@@ -6,7 +6,9 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ContactDraftService } from '../../core/services/contact-draft.service';
 import { LanguageService } from '../../core/services/language.service';
 import { SeoService } from '../../core/services/seo.service';
+import { SelectFieldComponent } from '../../shared/select-field/select-field.component';
 import { ShopSampleDownloadComponent } from './shop-sample-download.component';
+import { ShopIconCoverComponent } from './shop-icon-cover.component';
 import { SHOP_COPY } from './shop-copy.data';
 import { environment } from '../../../environments/environment';
 import { SHOP_RELEASE_COPY } from '../../core/data/shop-release.data';
@@ -48,7 +50,7 @@ type MatrixTool = (typeof TOOL_MATRIX)[number]['tools'][number]['id'];
 /** Öffentliche Vorschau des Produktkatalogs. */
 @Component({
   selector: 'dcr-shop-catalog',
-  imports: [ShopSampleDownloadComponent, RouterLink, ShopInformationComponent],
+  imports: [ShopIconCoverComponent, ShopSampleDownloadComponent, RouterLink, ShopInformationComponent, SelectFieldComponent],
   templateUrl: './shop-catalog.component.html',
   styleUrls: ['./shop.scss', './shop-catalog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -67,6 +69,8 @@ export class ShopCatalogComponent {
   readonly ui = computed(() => SHOP_COPY[this.language()]);
   readonly categories: readonly CategoryFilter[] = ['all', 'indesign', 'illustrator', 'photoshop', 'excel', 'word', 'project', 'bundle'];
   readonly sorts: readonly SortOrder[] = ['featured', 'ascending', 'descending'];
+  readonly sortOptions = computed(() => this.sorts.map(value => ({ value, label: this.ui()[value] })));
+
   readonly featured = SHOP_PRODUCTS.find(product => product.category === 'bundle') ?? SHOP_PRODUCTS[0];
   /** Visuelle Anwendungsbereiche und aktuell ausgewählter Matrix-Knoten. */
   readonly matrixGroups = TOOL_MATRIX;

@@ -36,6 +36,17 @@
     background: transparent;
     color: var(--dcr-color-text);
     cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+
+    > span { transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    &:is(:hover, :focus-visible) {
+      border-color: var(--dcr-color-lime);
+      background: var(--dcr-color-lime);
+      color: var(--dcr-color-on-lime);
+
+      > span { transform: rotate(90deg); }
+    }
   }
 
   &__status {
@@ -51,6 +62,47 @@
     &[data-state='checking'] > .material-symbols-outlined { animation: shop-verify-spin 1s linear infinite; }
   }
 
+  &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+
+  &__topics {
+    display: grid;
+    gap: 0.55rem;
+
+    details {
+      padding: 0.75rem;
+      border: 1px solid var(--dcr-color-border-strong);
+      background: var(--dcr-color-bg-soft);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      list-style: none;
+      font-weight: 700;
+      cursor: pointer;
+
+      &::-webkit-details-marker { display: none; }
+    }
+
+    details[open] .shop-verification__topic-indicator { transform: rotate(45deg); }
+    p { margin-block-start: 0.65rem; color: var(--dcr-color-text-muted); line-height: 1.55; }
+  }
+
+  &__topic-indicator { flex: none; color: var(--dcr-color-lime-text); transition: transform 230ms ease; }
+
+  &__link, a.shop-verification__link {
+    padding: 0.45rem 0.2rem;
+    border: 0;
+    background: transparent;
+    color: var(--dcr-color-primary-text);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+
   &__note { font-size: 0.85rem; color: var(--dcr-color-text-muted); }
   :focus-visible { outline: 2px solid var(--dcr-color-lime-text); outline-offset: 3px; }
 }
@@ -59,4 +111,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shop-verification__status[data-state='checking'] > .material-symbols-outlined { animation: none; }
+  .shop-verification__close,
+  .shop-verification__close > span,
+  .shop-verification__topic-indicator { transition: none; }
+  .shop-verification__close:is(:hover, :focus-visible) > span { transform: none; }
 }

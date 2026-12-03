@@ -3,9 +3,9 @@
 ## Frontend
 - Zentrale Route `/shop/support`, optionale Query-Parameter `product`, `type`, `version`.
 - Produktslug und Anfrageart werden gegen den Katalog geprüft; keine personenbezogenen Daten oder Bestellreferenzen in URLs übernehmen.
-- Aktuell nur lokale Validierung und Erstellung eines E-Mail-Entwurfs. Kein Ticket, keine Uploads und keine automatische Übermittlung. Anhänge fügt der Nutzer in seinem Mailprogramm hinzu.
+- Das öffentliche Produktsupportformular versendet Meldungen über die bestehende Kontakt-API. Meldungsart, Produkt, Version und technische Angaben stehen im Nachrichtentext. Die Versandbestätigung erscheint nach Annahme durch die API. Screenshots können separat per E-Mail eingereicht werden.
 
-## Backend-Anbindung
+## Optionaler Ausbau zum Ticketsystem
 - Separates Supportmodell mit Ticketnummer, Anfrageart, Produktbezug, optionaler Version/Umgebung/Bestellreferenz, Nachricht, Status, Zeitstempeln und internen Notizen.
 - Serverseitige Pflichtfeld-, Längen- und Produktvalidierung, Rate-Limits und Spam-Schutz. Keine unautorisierte Offenlegung von Bestelldaten.
 - Screenshots als optionale private Uploads (PNG/JPEG/WebP; z. B. max. 3 Dateien, 10 MiB je Datei; Inhalt validieren, Malwareprüfung, Zugriffsrechte, Löschfristen). Keine Kundendokumente oder ausführbaren Dateien annehmen.

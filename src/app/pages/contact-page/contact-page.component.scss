@@ -40,6 +40,9 @@
 }
 
 .contact-page__copy {
+  --dcr-heading-overflow-wrap: normal;
+  --dcr-heading-size: clamp(2.2rem, 4.5vw, 5.4rem);
+  min-width: 0;
   display: grid;
   gap: clamp(1rem, 2.6vh, 2rem);
 }

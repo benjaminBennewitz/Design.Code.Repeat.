@@ -16,35 +16,27 @@
     <div class="shop-product-grid" [style.--shop-accent]="item.accent">
       <figure class="shop-gallery">
         <div class="shop-gallery__stage">
-          @if (view() === 'video') {
-            <video controls playsinline preload="none" [poster]="image(item, 'layout')" [attr.aria-label]="ui().videoCaption">
-              <source src="assets/images/shop/year-grid-preview.mp4" type="video/mp4">
-              {{ ui().videoUnsupported }}
-            </video>
-          } @else {
-            <button class="shop-gallery__open" type="button" [attr.aria-label]="ui().openMedia" (click)="lightbox.showModal()">
-              <img [src]="image(item, view() === 'layout' ? 'layout' : 'cover')" width="960" height="640"
-                [alt]="item.name[language()] + ' · ' + ui()[view()]" fetchpriority="high">
-              <span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
-            </button>
-          }
+          <button class="shop-gallery__open" type="button" [attr.aria-label]="ui().openMedia" (click)="lightbox.showModal()">
+            <img [src]="image(item, view())" width="960" height="640"
+              [alt]="comparison()?.alt ?? (item.name[language()] + ' · ' + mediaLabel(view()))" fetchpriority="high">
+            <span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
+          </button>
         </div>
-        <div class="shop-gallery__thumbs" role="group" [attr.aria-label]="ui().gallery">
-          @for (media of views(); track media) {
-            <button type="button" [attr.aria-pressed]="view() === media" (click)="view.set(media)">
-              <img [src]="image(item, media === 'cover' ? 'cover' : 'layout')" width="96" height="64" alt="">
-              <span>{{ ui()[media] }}</span>
-              @if (media === 'video') {
-                <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
-              }
-            </button>
-          }
-        </div>
-        <figcaption>{{ view() === 'video' ? ui().videoCaption : view() === 'layout' && packageInfo() ? ui().actualLayout : ui().concept }}</figcaption>
+        @if (views().length > 1) {
+          <div class="shop-gallery__thumbs" role="group" [attr.aria-label]="ui().gallery">
+            @for (media of views(); track media) {
+              <button type="button" [attr.aria-pressed]="view() === media" (click)="view.set(media)">
+                <img [src]="image(item, media)" width="96" height="64" alt="">
+                <span>{{ mediaLabel(media) }}</span>
+              </button>
+            }
+          </div>
+        }
+        <figcaption>{{ comparison()?.caption ?? (view() === 'layout' ? ui().actualLayout : ui().concept) }}</figcaption>
       </figure>
 
       <aside class="shop-panel shop-buy" [attr.aria-label]="ui().summary">
-        <p class="shop-code"><span class="shop-dot" aria-hidden="true"></span>{{ ui().collection }}</p>
+        <p class="shop-code"><span class="shop-dot" aria-hidden="true"></span>{{ item.icon ? ui()[item.category] + ' / DCR//TOOLS' : ui().collection }}</p>
         @if (!shopEnabled && item.cents) { <p class="shop-code">{{ release().plannedPrice }}</p> }
         <strong class="shop-price">{{ item.cents ? price(item.cents, language()) : ui().free }}</strong>
         @if (item.cents && !shopEnabled) {
@@ -64,27 +56,19 @@
           <p>{{ ui().sampleDescription }}</p>
           <dcr-shop-sample-download [product]="item" [label]="ui().sample" />
         }
-        @if (shopEnabled) {
-          <section class="shop-product-support" aria-labelledby="product-support-title">
-            <h3 id="product-support-title"><span class="material-symbols-outlined" aria-hidden="true">support_agent</span>{{ ui().supportTitle }}</h3>
-            <p>{{ ui().supportText }}</p>
-            <a class="shop-legal-link" routerLink="/shop/support" [queryParams]="{ product: item.slug, type: 'help', version: packageInfo()?.version }">
-              <span class="material-symbols-outlined" aria-hidden="true">chat</span>{{ ui().supportHelp }}
-            </a>
-            <a class="shop-legal-link" routerLink="/shop/support" [queryParams]="{ product: item.slug, type: 'bug', version: packageInfo()?.version }">
-              <span class="material-symbols-outlined" aria-hidden="true">bug_report</span>{{ ui().supportBug }}
-            </a>
-            <a class="shop-legal-link" routerLink="/shop/support" [queryParams]="{ product: item.slug, type: 'feature', version: packageInfo()?.version }">
-              <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>{{ ui().supportFeature }}
-            </a>
-          </section>
-        } @else {
-          <section class="shop-product-support" aria-labelledby="product-preview-contact-title">
-            <h3 id="product-preview-contact-title">{{ release().questions }}</h3>
-            <p>{{ release().contactText }}</p>
-            <a class="shop-legal-link" routerLink="/kontakt">{{ release().contact }} <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
-          </section>
-        }
+        <section class="shop-product-support" aria-labelledby="product-support-title">
+          <h3 id="product-support-title"><span class="material-symbols-outlined" aria-hidden="true">support_agent</span>{{ ui().supportTitle }}</h3>
+          <p>{{ ui().supportText }}</p>
+          <a class="shop-legal-link" routerLink="/shop/support" [queryParams]="{ product: item.slug, type: 'help', version: packageInfo()?.version }">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>{{ ui().supportHelp }}
+          </a>
+          <a class="shop-legal-link" routerLink="/shop/support" [queryParams]="{ product: item.slug, type: 'bug', version: packageInfo()?.version }">
+            <span class="material-symbols-outlined" aria-hidden="true">bug_report</span>{{ ui().supportBug }}
+          </a>
+          <a class="shop-legal-link" routerLink="/shop/support" [queryParams]="{ product: item.slug, type: 'feature', version: packageInfo()?.version }">
+            <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>{{ ui().supportFeature }}
+          </a>
+        </section>
       </aside>
 
       <section class="shop-overview shop-panel">
@@ -104,19 +88,24 @@
         }
         <h2>{{ ui().compatibility }}</h2>
         <p>{{ packageInfo() ? ui().actualCompatibility : ui().compatibilityText }}</p>
-        @if (item.cents) {
+        @if (comparison()) {
+          <p>{{ ui().formattingCompatibility }}</p>
+        }
+        @if (packageInfo()) {
           <details><summary>{{ ui().docs }}</summary><p>{{ packageInfo() ? ui().actualDocs : ui().docsText }}</p></details>
         }
-        <details><summary>{{ ui().changelog }}</summary><p>{{ packageInfo() ? ui().actualChangelog : ui().changelogText }}</p></details>
-        <details><summary>{{ ui().faq }} · {{ ui().accountQuestion }}</summary><p>{{ ui().accountAnswer }}</p></details>
+        <details><summary>{{ ui().changelog }}</summary><p>{{ packageInfo() ? ui().actualChangelog + ' ' + packageInfo()!.version : ui().changelogText }}</p></details>
+        @if (item.cents) {
+          <details><summary>{{ ui().faq }} · {{ ui().accountQuestion }}</summary><p>{{ ui().accountAnswer }}</p></details>
+        }
       </section>
     </div>
-    @if (item.slug === 'year-grid' && packageInfo()) {
+    @if (item.category === 'indesign' && item.cents > 0 && packageInfo()) {
       <section class="shop-panel shop-quick-start" [style.--shop-accent]="item.accent">
-        <h2>{{ ui().quickStartTitle }}</h2>
+        <h2>{{ quickStart().title }}</h2>
         <p>{{ ui().quickStartIntro }}</p>
         <ol>
-          @for (step of ui().quickStart; track step.title; let index = $index) {
+          @for (step of quickStart().steps; track step.title; let index = $index) {
             <li>
               <span class="shop-quick-start__number" aria-hidden="true">0{{ index + 1 }}</span>
               <h3>{{ step.title }}</h3>
@@ -158,13 +147,13 @@
           <a class="shop-back" [routerLink]="['/shop/product', related.slug]">{{ related.name[language()] }} <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
         }
       </section>
-    } @else if (bundle; as collection) {
+    } @else if (bundle && (item.bundleSlug === bundle.slug || !item.cents)) {
       <aside class="shop-related shop-panel shop-related--bundle">
-        <img [src]="image(collection)" width="960" height="640" loading="lazy" alt="">
+        <img [src]="image(bundle)" width="960" height="640" loading="lazy" alt="">
         <div>
-          <h2>{{ collection.name[language()] }}</h2>
+          <h2>{{ bundle.name[language()] }}</h2>
           <p>{{ shopEnabled ? ui().bundleNote(price(savings(), language())) : release().bundleNote + ': ' + price(savings(), language()) }}</p>
-          <a class="dcr-button dcr-button--ghost" [routerLink]="['/shop/product', collection.slug]">{{ ui().viewBundle }} <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+          <a class="dcr-button dcr-button--ghost" [routerLink]="['/shop/product', bundle.slug]">{{ ui().viewBundle }} <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
         </div>
       </aside>
     }
@@ -187,23 +176,25 @@
 
     <dialog #lightbox class="shop-lightbox" [attr.aria-label]="ui().gallery" (keydown)="onGalleryKey($event)">
       <div class="shop-lightbox__bar">
-        <p>{{ item.name[language()] }} · {{ ui()[view()] }}</p>
+        <p>{{ item.name[language()] }} · {{ mediaLabel(view()) }}</p>
         <button autofocus type="button" [attr.aria-label]="ui().close" (click)="lightbox.close()">
           <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
       <div class="shop-lightbox__image">
-        <img [src]="image(item, view() === 'layout' ? 'layout' : 'cover')" width="960" height="640" [alt]="item.name[language()] + ' · ' + ui()[view()]">
+        <img [src]="image(item, view())" width="960" height="640" [alt]="comparison()?.alt ?? (item.name[language()] + ' · ' + mediaLabel(view()))">
       </div>
-      <div class="shop-lightbox__bar">
-        <button type="button" [attr.aria-label]="ui().previous" (click)="toggleImage()">
-          <span class="material-symbols-outlined" aria-hidden="true">west</span>
-        </button>
-        <span aria-live="polite">{{ view() === 'layout' ? 2 : 1 }} / 2</span>
-        <button type="button" [attr.aria-label]="ui().next" (click)="toggleImage()">
-          <span class="material-symbols-outlined" aria-hidden="true">east</span>
-        </button>
-      </div>
+      @if (views().length > 1) {
+        <div class="shop-lightbox__bar">
+          <button type="button" [attr.aria-label]="ui().previous" (click)="toggleImage()">
+            <span class="material-symbols-outlined" aria-hidden="true">west</span>
+          </button>
+          <span aria-live="polite">{{ view() === 'layout' ? 2 : 1 }} / 2</span>
+          <button type="button" [attr.aria-label]="ui().next" (click)="toggleImage()">
+            <span class="material-symbols-outlined" aria-hidden="true">east</span>
+          </button>
+        </div>
+      }
     </dialog>
   } @else {
     <h1>{{ ui().missing }}</h1>

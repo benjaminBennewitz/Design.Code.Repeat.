@@ -2,7 +2,7 @@
 
 ## Aktueller Frontend-Stand
 
-Nur öffentliche WebP-Muster werden per HTTP abgerufen, mit der bekannten SHA-256-Prüfsumme verglichen und bei Übereinstimmung über eine temporäre Blob-URL zum Speichern angeboten. Kein Virenscan, keine simulierte Erfolgsmeldung, keine bezahlte ZIP-Datei im Webroot. HTTPS bzw. localhost ist für Web Crypto nötig. Bei geändertem Muster die Referenzwerte in `shop-sample-hashes.data.ts` aus den finalen Bytes neu erzeugen. Die Manifestdaten von Year Grid 0.1.8 stammen aus dem gelieferten Archiv.
+Öffentliche WebP-Satzvorschauen und das kostenlose Nutzenbogen-ZIP werden per HTTP abgerufen, mit ihrer SHA-256-Prüfsumme verglichen und bei Übereinstimmung über eine temporäre Blob-URL gespeichert. HTTPS beziehungsweise localhost ist Voraussetzung für Web Crypto. Die Referenzwerte stehen für WebP in `shop-sample-hashes.data.ts` und für ZIP im Paketmanifest `shop-packages.data.ts`. Die kostenpflichtigen ZIPs liegen separat im privaten Archiv. Das Manifest enthält ihre Dateinamen, Größen und Prüfsummen.
 
 ## Spätere Django-Integration
 

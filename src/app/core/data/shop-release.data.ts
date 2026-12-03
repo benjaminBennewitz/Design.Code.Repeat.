@@ -3,7 +3,7 @@ export const SHOP_RELEASE_COPY = {
   de: {
     navigation: 'Bald verfügbar',
     status: 'Bald verfügbar',
-    announcement: 'DCR//TOOLS befindet sich im Aufbau. Hier kannst du die geplanten Werkzeuge bereits entdecken. Bestellungen und Zahlungen sind noch nicht möglich; die kostenlosen Musterbilder sind verfügbar.',
+    announcement: 'DCR//TOOLS befindet sich im Aufbau. Hier kannst du die geplanten Werkzeuge bereits entdecken. Bestellungen und Zahlungen sind noch nicht möglich; der Nutzenbogen ist kostenlos verfügbar.',
     plannedPrice: 'Geplanter Preis',
     availableSoon: 'Bald verfügbar',
     questions: 'Fragen zu DCR//TOOLS?',
@@ -16,7 +16,7 @@ export const SHOP_RELEASE_COPY = {
   en: {
     navigation: 'Coming soon',
     status: 'Coming soon',
-    announcement: 'DCR//TOOLS is under development. Explore the planned tools before launch. Orders and payments are not yet available; free sample images are available.',
+    announcement: 'DCR//TOOLS is under development. Explore the planned tools before launch. Orders and payments are not yet available; Repeat Sheet is available as a free download.',
     plannedPrice: 'Planned price',
     availableSoon: 'Coming soon',
     questions: 'Questions about DCR//TOOLS?',

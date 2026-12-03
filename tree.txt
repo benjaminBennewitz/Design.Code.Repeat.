@@ -1,7 +1,5 @@
-Deign.Code.Repeat/
+dcr/
 ├── .angular/
-│   └── ...
-├── .vscode/
 │   └── ...
 ├── dist/
 │   └── ...
@@ -279,6 +277,8 @@ Deign.Code.Repeat/
 │   │   │   │   ├── shop-checkout.component.html
 │   │   │   │   ├── shop-checkout.component.ts
 │   │   │   │   ├── shop-copy.data.ts
+│   │   │   │   ├── shop-icon-cover.component.scss
+│   │   │   │   ├── shop-icon-cover.component.ts
 │   │   │   │   ├── shop-information.component.html
 │   │   │   │   ├── shop-information.component.scss
 │   │   │   │   ├── shop-information.component.ts
@@ -292,6 +292,7 @@ Deign.Code.Repeat/
 │   │   │   │   ├── shop-product.component.html
 │   │   │   │   ├── shop-product.component.scss
 │   │   │   │   ├── shop-product.component.ts
+│   │   │   │   ├── shop-products.data.spec.ts
 │   │   │   │   ├── shop-products.data.ts
 │   │   │   │   ├── shop-release.guard.spec.ts
 │   │   │   │   ├── shop-release.guard.ts
@@ -456,6 +457,10 @@ Deign.Code.Repeat/
 │   │   │   │   ├── section-heading.component.html
 │   │   │   │   ├── section-heading.component.scss
 │   │   │   │   └── section-heading.component.ts
+│   │   │   ├── select-field/
+│   │   │   │   ├── select-field.component.html
+│   │   │   │   ├── select-field.component.scss
+│   │   │   │   └── select-field.component.ts
 │   │   │   ├── signal-divider/
 │   │   │   │   ├── signal-divider.component.html
 │   │   │   │   ├── signal-divider.component.scss
@@ -496,6 +501,8 @@ Deign.Code.Repeat/
 │   │   ├── app.component.ts
 │   │   └── app.routes.ts
 │   ├── assets/
+│   │   ├── downloads/
+│   │   │   └── DCR-TOOLS_Nutzenbogen_v0.2.0.zip
 │   │   ├── fonts/
 │   │   │   ├── inter-variable.ttf
 │   │   │   ├── jetbrains-mono-variable.ttf
@@ -663,13 +670,17 @@ Deign.Code.Repeat/
 │   │   │   │   ├── monthly-cover.svg
 │   │   │   │   ├── monthly-cover.webp
 │   │   │   │   ├── monthly-layout.webp
+│   │   │   │   ├── repeat-sheet-cover.webp
+│   │   │   │   ├── repeat-sheet-layout.webp
+│   │   │   │   ├── text-formatting-layout.webp
 │   │   │   │   ├── weekly-planner-cover.svg
 │   │   │   │   ├── weekly-planner-cover.webp
 │   │   │   │   ├── weekly-planner-layout.webp
+│   │   │   │   ├── year-at-a-glance-cover.webp
+│   │   │   │   ├── year-at-a-glance-layout.webp
 │   │   │   │   ├── year-grid-cover.svg
 │   │   │   │   ├── year-grid-cover.webp
-│   │   │   │   ├── year-grid-layout.webp
-│   │   │   │   └── year-grid-preview.mp4
+│   │   │   │   └── year-grid-layout.webp
 │   │   │   ├── social/
 │   │   │   │   ├── default.jpg
 │   │   │   │   ├── design.jpg

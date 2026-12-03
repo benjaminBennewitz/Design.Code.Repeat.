@@ -10,6 +10,8 @@ export const SHOP_ROUTES: Routes = [
     pathMatch: 'full',
     loadComponent: () => import('./shop-catalog.component').then(module => module.ShopCatalogComponent),
   },
+  { path: 'product/monthly', pathMatch: 'full', redirectTo: 'product/year-at-a-glance' },
+  { path: 'product/calendar-lite', pathMatch: 'full', redirectTo: 'product/repeat-sheet' },
   {
     path: 'product/:slug',
     loadComponent: () => import('./shop-product.component').then(module => module.ShopProductComponent),
@@ -26,7 +28,6 @@ export const SHOP_ROUTES: Routes = [
   },
   {
     path: 'support',
-    canActivate: [shopReleaseGuard],
     loadComponent: () => import('./shop-support.component').then(module => module.ShopSupportComponent),
   },
   {

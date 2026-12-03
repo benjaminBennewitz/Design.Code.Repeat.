@@ -6,7 +6,9 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { SeoService } from '../../core/services/seo.service';
+import { SelectFieldComponent } from '../../shared/select-field/select-field.component';
 import { ShopSampleDownloadComponent } from './shop-sample-download.component';
+import { ShopIconCoverComponent } from './shop-icon-cover.component';
 import { SHOP_COPY } from './shop-copy.data';
 import { SHOP_PRODUCTS, formatShopPrice, shopImage } from './shop-products.data';
 
@@ -15,7 +17,7 @@ type BillingField = 'given' | 'family' | 'email' | 'street' | 'postal' | 'city';
 /** Simuliert die Eingabe und leitet ausschließlich die Produktauswahl weiter. */
 @Component({
   selector: 'dcr-shop-checkout',
-  imports: [ShopSampleDownloadComponent, ReactiveFormsModule, RouterLink],
+  imports: [ShopIconCoverComponent, ShopSampleDownloadComponent, ReactiveFormsModule, RouterLink, SelectFieldComponent],
   templateUrl: './shop-checkout.component.html',
   styleUrl: './shop.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,6 +32,10 @@ export class ShopCheckoutComponent {
   readonly language = inject(LanguageService).language;
   readonly ui = computed(() => SHOP_COPY[this.language()]);
   readonly product = computed(() => SHOP_PRODUCTS.find(item => item.slug === this.params().get('slug')));
+  readonly customerOptions = computed(() => [
+    { value: 'private', label: this.ui().private },
+    { value: 'business', label: this.ui().business },
+  ]);
   readonly submitted = signal(false);
   readonly image = shopImage;
   readonly price = formatShopPrice;

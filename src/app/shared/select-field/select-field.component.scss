@@ -1,0 +1,82 @@
+/** @file Farben, Fokus und Anordnung des benutzerdefinierten Auswahlfelds. */
+
+:host {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.select-field {
+  position: relative;
+
+  &--open { z-index: 20; }
+
+  &__label {
+    color: var(--dcr-color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--dcr-color-border-strong);
+    background: var(--dcr-color-bg);
+    color: var(--dcr-color-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:is(:hover, [aria-expanded='true']) { border-color: var(--dcr-color-primary-text); }
+    &:focus-visible { outline: 2px solid var(--dcr-focus-ring-color); outline-offset: 3px; }
+    &[aria-invalid='true'] { border-color: var(--dcr-color-danger-text); }
+    &:disabled { cursor: default; opacity: 0.6; }
+  }
+
+  &__arrow { flex: none; transition: transform 180ms ease; }
+  [aria-expanded='true'] &__arrow { transform: rotate(180deg); }
+
+  &__list {
+    position: absolute;
+    inset: calc(100% + 0.3rem) 0 auto;
+    max-height: 15rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--dcr-color-border-strong);
+    background: var(--dcr-color-surface-solid);
+    box-shadow: 0 0.65rem 1.5rem rgb(0 0 0 / 22%);
+
+    &--above { inset: auto 0 calc(100% + 0.3rem); }
+  }
+
+  &__option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    color: var(--dcr-color-text);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    &[aria-selected='true'] { font-weight: 700; }
+    &--active, &:hover {
+      background: var(--dcr-color-bg-soft);
+      box-shadow: inset 3px 0 var(--dcr-color-lime-text);
+    }
+    > .material-symbols-outlined { flex: none; color: var(--dcr-color-lime-text); font-size: 1.15rem; }
+  }
+
+  &__error { color: var(--dcr-color-danger-text); font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select-field__arrow { transition: none; }
+}

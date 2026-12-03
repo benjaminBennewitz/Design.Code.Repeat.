@@ -72,6 +72,20 @@
   }
 }
 
+.shop-support-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.shop-support-privacy {
+  justify-self: start;
+  border-radius: 0;
+  white-space: normal;
+}
+
 @media (max-width: 510px) {
   .shop-support-fields {
     grid-template-columns: minmax(0, 1fr);

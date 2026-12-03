@@ -12,12 +12,12 @@ export const EN_CONTACT_CONTENT: Pick<StudioContent, 'contactPage' | 'contactFor
       keywords: ['web developer contact', 'software development inquiry', 'managed hosting contact'],
     },
     heading: {
-      eyebrow: 'contact.request',
-      title: 'What should work better?',
-      text: '',
+      eyebrow: 'Project enquiry',
+      title: 'What would you like to build?',
+      text: 'Tell me a little about your project and where you need help.'
     },
     directTitle: 'Prefer direct email?',
-    directText: 'No problem. Please do not send sensitive documents unencrypted in the first contact.',
+    directText: 'Send me a short note about your project. We can arrange a secure way to share sensitive files.',
     emailLabel: 'Send email',
     email: 'kontakt@design-code-repeat.de',
   },

@@ -14,10 +14,8 @@
           <p>{{ ui().testOnly }}</p>
           <button type="button" class="dcr-button dcr-button--ghost" (click)="fillExample()">{{ ui().demoFill }}</button>
           <div class="shop-billing__fields">
-            <label class="shop-field">
-              {{ ui().customer }}
-              <select formControlName="customer"><option value="private">{{ ui().private }}</option><option value="business">{{ ui().business }}</option></select>
-            </label>
+            <dcr-select-field controlId="shop-checkout-customer" fieldName="customer" formControlName="customer"
+              [label]="ui().customer" [options]="customerOptions()" />
             @if (customer() === 'business') {
               <label class="shop-field">
                 {{ ui().company }}
@@ -53,7 +51,11 @@
 
         <aside class="shop-panel shop-summary" [style.--shop-accent]="item.accent">
           <h2>{{ ui().summary }}</h2>
-          <img [src]="image(item)" width="960" height="640" alt="">
+          @if (item.icon; as icon) {
+            <dcr-shop-icon-cover [code]="item.code" [icon]="icon" [label]="ui()[item.category]" />
+          } @else {
+            <img [src]="image(item)" width="960" height="640" alt="">
+          }
           <h3>{{ item.name[language()] }}</h3>
           <p>{{ item.copy[language()].description }}</p>
           <p>{{ ui().license }}</p>

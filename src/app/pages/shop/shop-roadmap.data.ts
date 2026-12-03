@@ -16,13 +16,6 @@ export interface ShopConcept {
 /** Ideen werden erst nach einer Machbarkeitsprüfung zu regulären Produkten. */
 export const SHOP_CONCEPTS: readonly ShopConcept[] = [
   {
-    code: 'ID/004', name: { de: 'Textformatierung', en: 'Text Formatting' }, category: 'indesign', icon: 'format_paint', accent: '#ff79b8',
-    description: {
-      de: 'Importierte Texte anhand eigener Muster analysieren, Absatz- und Zeichenformate vorschlagen und kontrolliert anwenden.',
-      en: 'Analyse imported text using custom patterns, suggest paragraph and character styles and apply them under your control.',
-    },
-  },
-  {
     code: 'ID/005', name: { de: 'Suchen & Ersetzen (GREP)', en: 'Find & Replace (GREP)' }, category: 'indesign', icon: 'manage_search', accent: '#ff79b8',
     description: {
       de: 'GREP-Suchregeln mit Trefferliste, sichtbaren Sonderzeichen, Vorschau und wiederverwendbaren Regelketten verwalten.',

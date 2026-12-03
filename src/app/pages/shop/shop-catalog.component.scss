@@ -378,9 +378,6 @@
 }
 
 .shop-catalog__intro {
-  display: grid;
-  justify-items: start;
-  gap: 0.8rem;
   max-width: 65ch;
   color: var(--dcr-color-text-muted);
 }
@@ -481,64 +478,6 @@
 
   &:focus-visible {
     outline-offset: -4px;
-  }
-}
-
-.shop-card__visual--concept {
-  display: grid;
-  aspect-ratio: 3 / 2;
-  place-items: center;
-  isolation: isolate;
-  color: var(--shop-accent);
-  background:
-    radial-gradient(ellipse at center, color-mix(in srgb, var(--shop-accent) 18%, transparent), transparent 68%),
-    linear-gradient(color-mix(in srgb, var(--shop-accent) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--shop-accent) 8%, transparent) 1px, transparent 1px),
-    #101619;
-  background-size: auto, 18px 18px, 18px 18px, auto;
-
-  &::before {
-    position: absolute;
-    inset: 5%;
-    border: 1px solid color-mix(in srgb, var(--shop-accent) 25%, transparent);
-    content: '';
-    pointer-events: none;
-  }
-}
-
-.shop-card__cover-meta,
-.shop-card__cover-label {
-  position: absolute;
-  inset-inline: 8%;
-  font: 600 0.6rem/1.4 var(--dcr-font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.shop-card__cover-meta {
-  display: flex;
-  top: 9%;
-  justify-content: space-between;
-  gap: 0.4rem;
-}
-
-.shop-card__cover-label {
-  bottom: 9%;
-  text-align: center;
-}
-
-.shop-card__glyph {
-  display: grid;
-  width: 35%;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--shop-accent);
-  border-radius: 12%;
-  background: #101619;
-  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--shop-accent) 24%, transparent);
-
-  .material-symbols-outlined {
-    font-size: clamp(2.25rem, 4vw, 4.5rem);
   }
 }
 

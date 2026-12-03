@@ -6,22 +6,19 @@
     <p class="shop-lead">{{ ui().intro }}</p>
   </header>
   <div class="shop-transaction-grid">
-    <form #supportForm class="shop-panel shop-support-form" [formGroup]="form" (ngSubmit)="prepare(supportForm)" (input)="draft.set('')" (change)="draft.set('')" novalidate>
+    <form #supportForm class="shop-panel shop-support-form" [formGroup]="form" (ngSubmit)="send(supportForm)" (input)="resetFeedback()" (change)="resetFeedback()" novalidate>
       <h2>{{ ui().form }}</h2>
+      <div class="shop-support-trap" aria-hidden="true">
+        <label>Website<input #websiteInput name="website" type="text" tabindex="-1" autocomplete="off" [value]="website()" (input)="website.set(websiteInput.value)"></label>
+      </div>
       <div class="shop-support-fields">
-        <label class="shop-field">{{ ui().type }}
-          <select name="type" formControlName="type">
-            @for (option of types; track option) { <option [value]="option">{{ ui().types[option] }}</option> }
-          </select>
-        </label>
-        <label class="shop-field">{{ ui().product }}
-          <select #product name="product" formControlName="product" (change)="updateProduct(product.value)">
-            <option value="">{{ ui().noProduct }}</option>
-            @for (item of products; track item.slug) { <option [value]="item.slug">{{ item.name[language()] }} ({{ item.code }})</option> }
-          </select>
-        </label>
+        <dcr-select-field controlId="support-type" fieldName="type" formControlName="type" [label]="ui().type"
+          [options]="typeOptions()" (selectionChange)="resetFeedback()" />
+        <dcr-select-field controlId="support-product" fieldName="product" formControlName="product" [label]="ui().product"
+          [options]="productOptions()" [requiredField]="type() === 'bug'" [error]="fieldError('product')"
+          (selectionChange)="updateProduct($event)" />
         <label class="shop-field">{{ ui().name }} *
-          <input name="name" formControlName="name" autocomplete="name" maxlength="150" required [attr.aria-invalid]="fieldError('name') ? 'true' : null" [attr.aria-describedby]="fieldError('name') ? 'support-name-error' : null">
+          <input name="name" formControlName="name" autocomplete="name" maxlength="80" required [attr.aria-invalid]="fieldError('name') ? 'true' : null" [attr.aria-describedby]="fieldError('name') ? 'support-name-error' : null">
           @if (fieldError('name'); as error) { <span id="support-name-error" class="shop-error">{{ error }}</span> }
         </label>
         <label class="shop-field">{{ ui().email }} *
@@ -33,11 +30,10 @@
         <fieldset class="shop-support-technical">
           <legend>{{ ui().technical }} ({{ ui().optional }})</legend>
           <div class="shop-support-fields">
-            <label class="shop-field">{{ ui().version }}<input name="version" formControlName="version" maxlength="40" placeholder="0.1.8"></label>
+            <label class="shop-field">{{ ui().version }}<input name="version" formControlName="version" maxlength="40" placeholder="0.1.9"></label>
             <label class="shop-field">{{ ui().software }}<input name="software" formControlName="software" maxlength="100" placeholder="InDesign 2026"></label>
-            <label class="shop-field">{{ ui().os }}
-              <select name="os" formControlName="os"><option value="">{{ ui().unknown }}</option><option value="Windows">Windows</option><option value="macOS">macOS</option><option value="Other">{{ ui().otherOs }}</option></select>
-            </label>
+            <dcr-select-field controlId="support-os" fieldName="os" formControlName="os" [label]="ui().os"
+              [options]="osOptions()" (selectionChange)="resetFeedback()" />
           </div>
         </fieldset>
       }
@@ -54,12 +50,17 @@
       }
       <p class="shop-support-hint"><span class="material-symbols-outlined" aria-hidden="true">attach_file</span>{{ ui().screenshot }}</p>
       <p class="shop-support-hint">{{ ui().privacyHint }} <a class="shop-legal-link" routerLink="/datenschutz">{{ ui().privacy }}</a></p>
-      <p>{{ ui().delivery }}</p>
-      <button type="submit" class="dcr-button dcr-button--primary">{{ ui().prepare }} <span class="material-symbols-outlined" aria-hidden="true">east</span></button>
-      <p role="status">@if (draft()) { {{ ui().ready }} }</p>
-      @if (draft()) {
-        <a class="dcr-button dcr-button--accent" [href]="draft()">{{ ui().open }} <span class="material-symbols-outlined" aria-hidden="true">mail</span></a>
-      }
+      <label class="shop-check shop-support-privacy">
+        <input type="checkbox" name="privacy" formControlName="privacy" required
+          [attr.aria-invalid]="fieldError('privacy') ? 'true' : null" [attr.aria-describedby]="fieldError('privacy') ? 'support-privacy-error' : null">
+        {{ ui().privacyConsent }}
+      </label>
+      @if (fieldError('privacy'); as error) { <p id="support-privacy-error" class="shop-error">{{ error }}</p> }
+      <button type="submit" class="dcr-button dcr-button--primary" [disabled]="sending() || sent()">
+        {{ sending() ? ui().sending : ui().send }} <span class="material-symbols-outlined" aria-hidden="true">east</span>
+      </button>
+      <p role="status">@if (sent()) { {{ ui().sent }} }</p>
+      @if (status()) { <p class="shop-error" role="alert">{{ status() }}</p> }
     </form>
     <aside class="shop-panel shop-support-aside">
       <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>

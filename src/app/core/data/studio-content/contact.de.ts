@@ -12,12 +12,12 @@ export const DE_CONTACT_CONTENT: Pick<StudioContent, 'contactPage' | 'contactFor
       keywords: ['Webentwickler Kontakt', 'Softwareentwicklung Anfrage', 'Managed Hosting Kontakt'],
     },
     heading: {
-      eyebrow: 'contact.request',
-      title: 'Was soll besser funktionieren?',
-      text: '',
+      eyebrow: 'Projektanfrage',
+      title: 'Was möchtest du umsetzen?',
+      text: 'Erzähl mir kurz, worum es geht und wobei du Unterstützung brauchst.'
     },
     directTitle: 'Lieber direkt per E-Mail?',
-    directText: 'Kein Problem. Sensible Unterlagen bitte trotzdem nicht unverschlüsselt im Erstkontakt mitsenden.',
+    directText: 'Schreib mir kurz, worum es geht. Für sensible Unterlagen vereinbaren wir einen sicheren Weg.',
     emailLabel: 'E-Mail senden',
     email: 'kontakt@design-code-repeat.de',
   },

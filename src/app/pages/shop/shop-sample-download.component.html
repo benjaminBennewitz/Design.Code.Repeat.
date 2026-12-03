@@ -1,22 +1,56 @@
 <button class="dcr-button dcr-button--accent" type="button" [attr.aria-label]="label() + ' · ' + product().name[language()]" (click)="open()">{{ label() }}</button>
-<dialog #verification class="shop-verification" [attr.aria-label]="ui().title" (close)="cleanup()">
+<dialog #verification class="shop-verification" [attr.aria-label]="view() === 'help' ? ui().help : view() === 'thanks' ? ui().thanks : ui().title" (close)="cleanup()">
   <header class="shop-verification__header">
     <p>DCR//TOOLS / DOWNLOAD</p>
-    <button class="shop-verification__close" type="button" autofocus [attr.aria-label]="ui().close" (click)="verification.close()"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    <button class="shop-verification__close" type="button" autofocus [attr.aria-label]="ui().close" (click)="verification.close()">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
   </header>
-  <h2>{{ ui().title }}</h2>
-  <p>{{ product().name[language()] }} · WEBP</p>
-  <div class="shop-verification__status" [attr.data-state]="state()" role="status">
-    <span class="material-symbols-outlined" aria-hidden="true">{{ state() === 'checking' ? 'sync' : state() === 'ready' ? 'verified' : 'error' }}</span>
-    <p>{{ ui()[state()] }}</p>
-  </div>
-  <p class="shop-verification__note">{{ ui().note }}</p>
-  @if (state() === 'ready') {
-    <a class="dcr-button dcr-button--accent" [href]="downloadUrl()" [download]="product().slug + '-layout.webp'">{{ ui().save }} <span class="material-symbols-outlined" aria-hidden="true">download</span></a>
-  } @else if (state() === 'error') {
-    <button class="dcr-button dcr-button--ghost" type="button" (click)="verify()">{{ ui().retry }}</button>
+  <h2 #heading tabindex="-1">{{ view() === 'help' ? ui().help : view() === 'thanks' ? ui().thanks : ui().title }}</h2>
+
+  @switch (view()) {
+    @case ('help') {
+      <div class="shop-verification__topics">
+        @for (topic of ui().topics; track topic.title) {
+          <details dcrFaqDisclosure>
+            <summary>
+              <span>{{ topic.title }}</span>
+              <span class="material-symbols-outlined shop-verification__topic-indicator" aria-hidden="true">add</span>
+            </summary>
+            <p>{{ topic.text }}</p>
+          </details>
+        }
+      </div>
+      <div class="shop-verification__actions">
+        <button class="dcr-button dcr-button--ghost" type="button" (click)="closeHelp()">{{ ui().back }}</button>
+        <a class="shop-verification__link" routerLink="/shop/support" [queryParams]="{ product: product().slug, type: 'download' }" (click)="verification.close()">{{ ui().report }}</a>
+      </div>
+    }
+    @case ('thanks') {
+      <p>{{ ui().thanksText }}</p>
+      <p class="shop-verification__note">{{ ui().downloadStatus }}</p>
+      <div class="shop-verification__actions">
+        <button class="dcr-button dcr-button--accent" type="button" (click)="verification.close()">{{ ui().finish }}</button>
+        <a class="dcr-button dcr-button--ghost" [href]="downloadUrl()" [download]="file().name">{{ ui().saveAgain }}</a>
+        <button class="shop-verification__link" type="button" (click)="showHelp()">{{ ui().help }}</button>
+      </div>
+    }
+    @default {
+      <p>{{ product().name[language()] }} · {{ file().format }}</p>
+      <div class="shop-verification__status" [attr.data-state]="state()" role="status">
+        <span class="material-symbols-outlined" aria-hidden="true">{{ state() === 'checking' ? 'sync' : state() === 'ready' ? 'verified' : 'error' }}</span>
+        <p>{{ ui()[state()] }}</p>
+      </div>
+      <div class="shop-verification__actions">
+        @if (state() === 'ready') {
+          <a class="dcr-button dcr-button--accent" [href]="downloadUrl()" [download]="file().name" (click)="downloadStarted()">
+            {{ ui().save }} <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          </a>
+        } @else if (state() === 'error') {
+          <button class="dcr-button dcr-button--ghost" type="button" (click)="verify()">{{ ui().retry }}</button>
+        }
+        <button class="dcr-button dcr-button--ghost" type="button" (click)="showHelp()">{{ ui().help }}</button>
+      </div>
+    }
   }
-  <a class="dcr-button dcr-button--ghost" [routerLink]="shopEnabled ? '/shop/support' : '/kontakt'" [queryParams]="shopEnabled ? { product: product().slug, type: 'download' } : null" (click)="verification.close()">
-    <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>{{ ui().support }}
-  </a>
 </dialog>

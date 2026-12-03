@@ -5,10 +5,10 @@
 In `src/environments/environment.ts` und `src/environments/environment.production.ts` steht `shop.enabled` auf `false`.
 
 - Hauptnavigation, Footer, Katalog und Produktdetails kennzeichnen den Shop als angekündigt (DE/EN).
-- Katalog, Filter, Produktdetails, Medien, öffentliche kostenlose WebP-Muster und individuelle Anfragen bleiben erreichbar.
+- Katalog, Filter, Produktdetails, Medien, öffentliche Satzvorschauen und der kostenlose Nutzenbogen als ZIP und individuelle Anfragen bleiben erreichbar.
 - Preise kostenpflichtiger Produkte sind geplante Preise; Bestellbuttons sind deaktiviert.
-- Checkout, Bestellstatus, Produktsupport, Widerruf sowie Shop-AGB und Widerrufsbelehrung (bisher Entwürfe) werden über einen Router-Guard zum Katalog umgeleitet.
-- Allgemeine Fragen werden über das vorhandene Kontaktformular gestellt.
+- Checkout, Bestellstatus, Widerruf sowie Shop-AGB und Widerrufsbelehrung (bisher Entwürfe) werden über einen Router-Guard zum Katalog umgeleitet.
+- Der Produktsupport ist bereits erreichbar und versendet Meldungen über die vorhandene Kontakt-API. Allgemeine Fragen gehen weiterhin über das Kontaktformular.
 - Katalog und Produktdetails erhalten clientseitig `noindex, follow`. Die Produktions-Sitemap enthält keine Shop-Routen.
 - Die öffentliche Datenschutzerklärung beschreibt den jeweiligen Freigabestand. Das vorhandene Impressum und die allgemeinen Datenschutzhinweise bleiben erreichbar.
 
@@ -27,4 +27,4 @@ npm run test:ci
 npm run build:production
 ```
 
-Direktaufrufe von `/shop`, `/shop/product/year-grid`, `/shop/product/calendar-lite`, `/shop/checkout/year-grid`, `/shop/order/year-grid`, `/shop/support?type=bug`, `/shop/widerruf`, `/shop/agb` und `/shop/widerrufsbelehrung` kontrollieren. Die ersten drei müssen erreichbar sein; alle übrigen müssen bei deaktivierter Freigabe auf `/shop` umleiten. Sprachwechsel und beide Themes prüfen, kostenlosen Musterdownload testen. `src/sitemap.xml` muss im Vorschau-Modus weiterhin 17 URLs ohne Shop enthalten.
+Direktaufrufe von `/shop`, `/shop/product/year-grid`, `/shop/product/repeat-sheet`, `/shop/product/text-formatting`, `/shop/checkout/year-grid`, `/shop/order/year-grid`, `/shop/support?type=bug`, `/shop/widerruf`, `/shop/agb` und `/shop/widerrufsbelehrung` kontrollieren. Katalog, Produktdetails und Produktsupport müssen erreichbar sein. Kauf-, Widerrufs- und Shop-Rechtsseiten leiten bei deaktivierter Freigabe auf `/shop` um. Sprachwechsel und beide Themes prüfen, kostenlosen ZIP-Download testen. `src/sitemap.xml` muss im Vorschau-Modus weiterhin 17 URLs ohne Shop enthalten.

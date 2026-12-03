@@ -11,9 +11,9 @@ import { SHOP_COPY } from './shop-copy.data';
 import { environment } from '../../../environments/environment';
 import { SHOP_RELEASE_COPY } from '../../core/data/shop-release.data';
 import { ShopInformationComponent } from './shop-information.component';
-import { SHOP_PRODUCTS, ShopProduct, formatShopPrice, shopImage } from './shop-products.data';
+import { SHOP_PRODUCTS, ShopProduct, formatShopPrice, shopBundleProducts, shopImage } from './shop-products.data';
 
-type MediaView = 'cover' | 'layout' | 'video';
+type MediaView = 'cover' | 'layout';
 
 /** Zeigt die lokalisierte Produktvorschau und verlinkt deren nächsten Schritt. */
 @Component({
@@ -36,14 +36,15 @@ export class ShopProductComponent {
   readonly product = computed(() => SHOP_PRODUCTS.find(item => item.slug === this.params().get('slug')));
   readonly packageInfo = computed(() => SHOP_PACKAGES[this.product()?.slug ?? '']);
   readonly packageSize = formatPackageSize;
-  readonly hasVideo = computed(() => this.product()?.slug === 'year-grid');
-  readonly views = computed<readonly MediaView[]>(() => this.hasVideo() ? ['cover', 'layout', 'video'] : ['cover', 'layout']);
+  readonly comparison = computed(() => this.product()?.copy[this.language()].comparison);
+  readonly views = computed<readonly MediaView[]>(() => this.comparison() ? ['layout'] : ['cover', 'layout']);
+  readonly quickStart = computed(() => this.product()?.copy[this.language()].quickStart ?? { title: this.ui().quickStartTitle, steps: this.ui().quickStart });
   readonly view = linkedSignal<ShopProduct | undefined, MediaView>({
     source: this.product,
     computation: () => 'layout',
   });
   readonly bundle = SHOP_PRODUCTS.find(item => item.category === 'bundle');
-  readonly bundleProducts = SHOP_PRODUCTS.filter(item => item.category === 'indesign' && item.cents > 0);
+  readonly bundleProducts = shopBundleProducts(this.bundle?.slug ?? '');
   readonly savings = computed(() => this.bundleProducts.reduce((sum, product) => sum + product.cents, 0) - (this.bundle?.cents ?? 0));
   readonly image = shopImage;
   readonly price = formatShopPrice;
@@ -59,14 +60,20 @@ export class ShopProductComponent {
     });
   }
 
+  /** Benennt die aktuell angezeigte Bildart passend zum Produkt. */
+  mediaLabel(view: MediaView): string {
+    return this.comparison() ? this.ui().comparison : this.ui()[view];
+  }
+
   /** Wechselt in der vergrößerten Ansicht zwischen den beiden Standbildern. */
   toggleImage(): void {
+    if (this.views().length < 2) return;
     this.view.update(view => view === 'cover' ? 'layout' : 'cover');
   }
 
   /** Bedient die Medienwechsel per Pfeiltaste, solange der Dialog geöffnet ist. */
   onGalleryKey(event: KeyboardEvent): void {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (this.views().length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     this.toggleImage();
   }
