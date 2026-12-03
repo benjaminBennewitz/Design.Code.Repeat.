@@ -1,4 +1,4 @@
-:host {
+:host([aria-hidden='true']) {
   position: relative;
   display: grid;
   width: 100%;
