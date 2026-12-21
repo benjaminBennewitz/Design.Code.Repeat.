@@ -118,8 +118,8 @@ export class ShopCatalogComponent {
 
   /** Liefert den Planungsstand eines Anwendungsbereichs für die Matrix. */
   matrixStatus(tool: MatrixTool): string {
-    if (tool === 'indesign') return this.ui().matrixPreview;
-    if (tool === 'excel' || tool === 'word') return this.ui().matrixIdea;
+    if (tool === 'excel' || tool === 'indesign') return this.ui().matrixDownloads;
+    if (tool === 'word') return this.ui().matrixIdea;
     return this.ui().matrixResearch;
   }
 

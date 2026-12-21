@@ -17,15 +17,17 @@ const COPY = {
     save: 'Datei speichern', close: 'Schließen', retry: 'Erneut prüfen', help: 'Hilfe beim Download',
     back: 'Zurück zum Download', finish: 'Fertig', report: 'Downloadproblem melden',
     thanks: 'Danke für deinen Download!',
-    thanksText: 'Viel Spaß mit dem Nutzenbogen. Entpacke die ZIP-Datei und öffne die HTML-Anleitung für die ersten Schritte in InDesign.',
+    zipThanks: 'Entpacke das ZIP und öffne die beiliegende Anleitung für die ersten Schritte in InDesign.',
+    workbookThanks: 'Öffne die Arbeitsmappe in Excel. Die ersten Schritte findest du auf dem Blatt „Anleitung“.',
     downloadStatus: 'Den Status findest du im Downloadverlauf deines Browsers.',
     saveAgain: 'Noch einmal speichern',
     topics: [
       { title: 'Der Download ist nicht sichtbar', text: 'Öffne „Downloads“ im Browsermenü. Dort findest du den Status und den Speicherort. Falls kein Eintrag erscheint, klicke erneut auf „Datei speichern“.' },
       { title: 'Der Browser blockiert die Datei', text: 'Lies den Grund im Downloadverlauf. Bei einer Sicherheitswarnung brich den Download ab und melde mir den angezeigten Wortlaut. Auf einem verwalteten Gerät kann auch eine Richtlinie deiner Organisation greifen. In dem Fall hilft dir die zuständige IT.' },
       { title: 'Die Prüfung schlägt fehl', text: 'Lade die Seite über HTTPS neu und wähle „Erneut prüfen“. Wenn es wieder fehlschlägt, melde den Fehler mit Browser und Produktname.' },
-      { title: 'Die ZIP-Datei lässt sich nicht öffnen', text: 'Warte, bis der Browser den Download als abgeschlossen anzeigt. Entpacke die ZIP-Datei über das Kontextmenü im Explorer oder Finder. Bei einem beschädigten Archiv lade die Datei erneut.' },
     ],
+    zipHelp: { title: 'Die ZIP-Datei lässt sich nicht öffnen', text: 'Warte, bis der Browser den Download als abgeschlossen anzeigt. Entpacke die ZIP-Datei über das Kontextmenü im Explorer oder Finder. Bei einem beschädigten Archiv lade die Datei erneut.' },
+    workbookHelp: { title: 'Die Arbeitsmappe lässt sich nicht öffnen', text: 'Warte, bis der Download abgeschlossen ist, und öffne die XLSX-Datei in Microsoft Excel. Lade die Datei erneut, falls der Browser einen unvollständigen Download meldet.' },
   },
   en: {
     title: 'Download verification',
@@ -35,15 +37,17 @@ const COPY = {
     save: 'Save file', close: 'Close', retry: 'Try again', help: 'Download help',
     back: 'Back to download', finish: 'Done', report: 'Report a download problem',
     thanks: 'Thanks for downloading!',
-    thanksText: 'Enjoy Repeat Sheet. Extract the ZIP and open the HTML guide to get started in InDesign.',
+    zipThanks: 'Extract the ZIP and open the included guide to get started in InDesign.',
+    workbookThanks: 'Open the workbook in Excel. The “Anleitung” sheet explains how to get started.',
     downloadStatus: 'Check your browser’s download history for the download status.',
     saveAgain: 'Save again',
     topics: [
       { title: 'The download is missing', text: 'Open Downloads from your browser menu to see the status and where the file was saved. If there is no entry, click Save file again.' },
       { title: 'The browser blocks the file', text: 'Check the reason in your download history. If you see a security warning, cancel the download and report the exact wording. An organisation’s policy may apply on managed devices. Contact your IT team if that is the case.' },
       { title: 'Verification fails', text: 'Reload the page over HTTPS and select Try again. If it fails again, report the issue with your browser and product name.' },
-      { title: 'The ZIP file will not open', text: 'Wait until the browser shows the download as complete. Extract the ZIP using the context menu in Explorer or Finder. If the archive is corrupt, download it again.' },
     ],
+    zipHelp: { title: 'The ZIP file will not open', text: 'Wait until the browser shows the download as complete. Extract the ZIP using the context menu in Explorer or Finder. If the archive is corrupt, download it again.' },
+    workbookHelp: { title: 'The workbook will not open', text: 'Wait for the download to finish, then open the XLSX file in Microsoft Excel. Download it again if the browser reports an incomplete download.' },
   },
 } as const;
 
@@ -67,7 +71,11 @@ export class ShopSampleDownloadComponent {
     const product = this.product();
     const pack = SHOP_PACKAGES[product.slug];
     if (product.cents === 0 && pack) {
-      return { name: pack.filename, url: `assets/downloads/${pack.filename}`, hash: pack.sha256, type: 'application/zip', format: 'ZIP' };
+      const format = pack.format ?? 'ZIP';
+      const type = format === 'XLSX'
+        ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        : 'application/zip';
+      return { name: pack.filename, url: `assets/downloads/${pack.filename}`, hash: pack.sha256, type, format };
     }
     return {
       name: `${product.slug}-layout.webp`,
@@ -77,6 +85,13 @@ export class ShopSampleDownloadComponent {
       format: 'WEBP',
     };
   });
+  /** Ergänzt die allgemeine Hilfe um Hinweise zum tatsächlich geladenen Dateiformat. */
+  readonly topics = computed(() => {
+    const { topics, zipHelp, workbookHelp } = this.ui();
+    const format = this.file().format;
+    return format === 'WEBP' ? topics : [...topics, format === 'XLSX' ? workbookHelp : zipHelp];
+  });
+  readonly thanksText = computed(() => this.file().format === 'XLSX' ? this.ui().workbookThanks : this.ui().zipThanks);
   readonly state = signal<'checking' | 'ready' | 'error'>('checking');
   readonly downloadUrl = signal('');
   readonly view = signal<'download' | 'help' | 'thanks'>('download');
@@ -129,9 +144,9 @@ export class ShopSampleDownloadComponent {
     this.changeView(this.previousView());
   }
 
-  /** Zeigt nach dem Klick den Danke-Bildschirm des kostenlosen ZIP-Downloads. */
+  /** Zeigt nach dem Klick den Danke-Bildschirm des kostenlosen Produktdownloads. */
   downloadStarted(): void {
-    if (this.file().format === 'ZIP') this.changeView('thanks');
+    if (this.file().format !== 'WEBP') this.changeView('thanks');
   }
 
   /** Platziert den Tastaturfokus auf der Überschrift der gewählten Ansicht. */

@@ -5,7 +5,7 @@
       <p class="shop-code">{{ item.code }} <span>{{ ui()[item.category] }}</span></p>
       <h1>{{ item.name[language()] }}</h1>
       <p class="shop-lead">{{ item.copy[language()].description }}</p>
-      @if (!shopEnabled) {
+      @if (!shopEnabled && item.cents) {
         <aside class="shop-release-notice">
           <strong class="shop-release-status">{{ release().status }}</strong>
           <p>{{ release().announcement }}</p>
@@ -18,7 +18,7 @@
         <div class="shop-gallery__stage">
           <button class="shop-gallery__open" type="button" [attr.aria-label]="ui().openMedia" (click)="lightbox.showModal()">
             <img [src]="image(item, view())" width="960" height="640"
-              [alt]="comparison()?.alt ?? (item.name[language()] + ' · ' + mediaLabel(view()))" fetchpriority="high">
+              [alt]="comparison()?.alt ?? preview()?.alt ?? (item.name[language()] + ' · ' + mediaLabel(view()))" fetchpriority="high">
             <span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
           </button>
         </div>
@@ -32,7 +32,7 @@
             }
           </div>
         }
-        <figcaption>{{ comparison()?.caption ?? (view() === 'layout' ? ui().actualLayout : ui().concept) }}</figcaption>
+        <figcaption>{{ comparison()?.caption ?? preview()?.caption ?? (view() === 'layout' ? ui().actualLayout : ui().concept) }}</figcaption>
       </figure>
 
       <aside class="shop-panel shop-buy" [attr.aria-label]="ui().summary">
@@ -53,7 +53,7 @@
             }
           </ul>
         } @else {
-          <p>{{ ui().sampleDescription }}</p>
+          <p>{{ copy()?.downloadDescription ?? ui().sampleDescription }}</p>
           <dcr-shop-sample-download [product]="item" [label]="ui().sample" />
         }
         <section class="shop-product-support" aria-labelledby="product-support-title">
@@ -87,14 +87,14 @@
           </ul>
         }
         <h2>{{ ui().compatibility }}</h2>
-        <p>{{ packageInfo() ? ui().actualCompatibility : ui().compatibilityText }}</p>
+        <p>{{ copy()?.compatibility ?? (packageInfo() ? ui().actualCompatibility : ui().compatibilityText) }}</p>
         @if (comparison()) {
           <p>{{ ui().formattingCompatibility }}</p>
         }
         @if (packageInfo()) {
-          <details><summary>{{ ui().docs }}</summary><p>{{ packageInfo() ? ui().actualDocs : ui().docsText }}</p></details>
+          <details><summary>{{ ui().docs }}</summary><p>{{ copy()?.documentation ?? ui().actualDocs }}</p></details>
         }
-        <details><summary>{{ ui().changelog }}</summary><p>{{ packageInfo() ? ui().actualChangelog + ' ' + packageInfo()!.version : ui().changelogText }}</p></details>
+        <details><summary>{{ ui().changelog }}</summary><p>{{ packageInfo() ? (copy()?.documentation ? ui().packageVersion : ui().actualChangelog) + ' ' + packageInfo()!.version : ui().changelogText }}</p></details>
         @if (item.cents) {
           <details><summary>{{ ui().faq }} · {{ ui().accountQuestion }}</summary><p>{{ ui().accountAnswer }}</p></details>
         }
@@ -119,16 +119,18 @@
       <section class="shop-panel shop-package-manifest" [style.--shop-accent]="item.accent">
         <div class="shop-package-manifest__header">
           <div>
-            <p class="shop-code">ZIP / {{ ui().packageVersion }} {{ pack.version }}</p>
-            <h2>{{ ui().actualPackage }}</h2>
-            <p>{{ ui().packagePreview }}</p>
+            <p class="shop-code">{{ pack.format ?? 'ZIP' }} / {{ ui().packageVersion }} {{ pack.version }}</p>
+            <h2>{{ pack.format === 'XLSX' ? ui().workbookPackage : ui().actualPackage }}</h2>
+            <p>{{ copy()?.downloadDescription ?? ui().packagePreview }}</p>
           </div>
           <span class="shop-package-manifest__meta">{{ pack.files.length }} {{ ui().packageFilesCount }} · {{ packageSize(pack.bytes, language()) }}</span>
         </div>
-        <div class="shop-package-manifest__archive">
-          <span class="material-symbols-outlined" aria-hidden="true">folder_zip</span>
-          <strong>{{ pack.filename }}</strong>
-        </div>
+        @if (pack.format !== 'XLSX') {
+          <div class="shop-package-manifest__archive">
+            <span class="material-symbols-outlined" aria-hidden="true">folder_zip</span>
+            <strong>{{ pack.filename }}</strong>
+          </div>
+        }
         <ul class="shop-package-manifest__files">
           @for (file of pack.files; track file.path) {
             <li>
@@ -147,7 +149,7 @@
           <a class="shop-back" [routerLink]="['/shop/product', related.slug]">{{ related.name[language()] }} <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
         }
       </section>
-    } @else if (bundle && (item.bundleSlug === bundle.slug || !item.cents)) {
+    } @else if (bundle && (item.bundleSlug === bundle.slug || (!item.cents && item.category === 'indesign'))) {
       <aside class="shop-related shop-panel shop-related--bundle">
         <img [src]="image(bundle)" width="960" height="640" loading="lazy" alt="">
         <div>
@@ -163,7 +165,7 @@
     <section class="shop-product-end shop-panel" [style.--shop-accent]="item.accent">
       <div>
         <h2>{{ item.name[language()] }}</h2>
-        <p>{{ item.cents ? price(item.cents, language()) + ' · ' + (shopEnabled ? ui().priceNote : release().priceNote) : ui().sampleDescription }}</p>
+        <p>{{ item.cents ? price(item.cents, language()) + ' · ' + (shopEnabled ? ui().priceNote : release().priceNote) : (copy()?.downloadDescription ?? ui().sampleDescription) }}</p>
       </div>
       @if (item.cents && !shopEnabled) {
         <button class="dcr-button dcr-button--ghost shop-release-button" type="button" disabled>{{ release().availableSoon }}</button>
@@ -182,7 +184,7 @@
         </button>
       </div>
       <div class="shop-lightbox__image">
-        <img [src]="image(item, view())" width="960" height="640" [alt]="comparison()?.alt ?? (item.name[language()] + ' · ' + mediaLabel(view()))">
+        <img [src]="image(item, view())" width="960" height="640" [alt]="comparison()?.alt ?? preview()?.alt ?? (item.name[language()] + ' · ' + mediaLabel(view()))">
       </div>
       @if (views().length > 1) {
         <div class="shop-lightbox__bar">

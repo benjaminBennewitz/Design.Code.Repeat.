@@ -6,6 +6,10 @@ export type ShopCategory = 'indesign' | 'excel' | 'word' | 'photoshop' | 'illust
 interface ProductCopy {
   readonly description: string;
   readonly features: readonly string[];
+  readonly compatibility?: string;
+  readonly documentation?: string;
+  readonly downloadDescription?: string;
+  readonly preview?: { readonly alt: string; readonly caption: string };
   readonly optionalFeatures?: readonly string[];
   readonly comparison?: { readonly alt: string; readonly caption: string };
   readonly quickStart?: { readonly title: string; readonly steps: readonly { readonly title: string; readonly text: string }[] };
@@ -20,6 +24,7 @@ export interface ShopProduct {
   readonly cents: number;
   readonly accent: string;
   readonly icon?: string;
+  readonly thumbnail?: boolean;
   readonly bundleSlug?: string;
   readonly copy: Readonly<Record<ShopLanguage, ProductCopy>>;
 }
@@ -108,6 +113,72 @@ export const SHOP_PRODUCTS: readonly ShopProduct[] = [
     copy: {
       de: { description: 'Montiere Visitenkarten, Sticker oder Etiketten aus einem Druck-PDF auf einem Bogen mit Schnittmarken.', features: ['PDF direkt im Skript auswählen und in Originalgröße platzieren', 'A4, RA4, SRA4, A3, RA3 und SRA3 hoch und quer', 'Einstellbare Abstände und Schnittmarken für Einzel- oder gemeinsame Schnittkanten', 'Kostenloser ZIP-Download ohne Kundenkonto'] },
       en: { description: 'Impose business cards, stickers or labels from a print PDF onto a sheet with crop marks.', features: ['Choose a PDF directly in the script and place it at original size', 'A4, RA4, SRA4, A3, RA3 and SRA3 in portrait or landscape', 'Adjustable gaps and crop marks for individual or shared trim edges', 'Free ZIP download without an account'] },
+    },
+  },
+  {
+    slug: 'cyber-analytics-dark', code: 'XL/003', name: { de: 'Cyber Analytics Dark', en: 'Cyber Analytics Dark' },
+    category: 'excel', cents: 0, accent: '#45def3', icon: 'monitoring', thumbnail: true,
+    copy: {
+      de: {
+        description: 'Vertriebsdashboard im Dark Design für Umsatz, Gewinn, Transaktionen und Marge. Ersetze die Beispieldaten durch eigene Zahlen und vergleiche Kategorien, Regionen und Zeiträume.',
+        features: ['Filter für Jahr, Monat, Kategorie und Region', 'Umsatzentwicklung mit Vorjahresvergleich, regionale Auswertung und monatliche Umsatzziele', 'Fiktive Beispieldaten, Einstellungen und Anleitung direkt in der Arbeitsmappe'],
+        compatibility: 'Microsoft Excel (.xlsx). Arbeitsmappe und Anleitung sind auf Deutsch.',
+        documentation: 'Öffne das Tabellenblatt „Anleitung“. Ersetze anschließend die fiktiven Transaktionen im Blatt „Daten“.',
+        downloadDescription: 'Excel-Arbeitsmappe (.xlsx) mit Beispieldaten und Anleitung',
+        preview: { alt: 'Dunkles Excel-Dashboard mit Umsatz, Gewinn, Transaktionen, Marge und Vertriebsdiagrammen.', caption: 'Dashboard-Ausschnitt mit fiktiven Vertriebsdaten.' },
+      },
+      en: {
+        description: 'Dark sales dashboard for revenue, profit, transactions and margin. Replace the sample data with your own figures and compare categories, regions and periods.',
+        features: ['Filter by year, month, category and region', 'Revenue trends and year-over-year comparison, regional analysis and monthly revenue targets', 'Fictional sample data, settings and instructions in the workbook'],
+        compatibility: 'Microsoft Excel (.xlsx). The workbook and guide are in German.',
+        documentation: 'Open the “Anleitung” sheet for instructions, then replace the sample transactions on the “Daten” sheet.',
+        downloadDescription: 'Excel workbook (.xlsx) with sample data and guide',
+        preview: { alt: 'Dark Excel dashboard showing revenue, profit, transactions, margin and sales charts.', caption: 'Dashboard excerpt with fictional sales data.' },
+      },
+    },
+  },
+  {
+    slug: 'social-insights-light', code: 'XL/004', name: { de: 'Social Insights Light', en: 'Social Insights Light' },
+    category: 'excel', cents: 0, accent: '#75d9ff', icon: 'bar_chart', thumbnail: true,
+    copy: {
+      de: {
+        description: 'Helles Excel-Dashboard für das Social-Media-Reporting. Vergleiche Impressionen, Interaktionen, Engagement-Rate und Linkklicks nach Plattform und Beitragsformat.',
+        features: ['Filter für Jahr, Monat, Plattform und Format', 'Jahresvergleich, Plattform- und Formatauswertung sowie ein einstellbares Engagement-Ziel', 'Manuell gepflegte Beitragsdaten mit fiktiven Beispielen und integrierter Anleitung'],
+        compatibility: 'Microsoft Excel (.xlsx). Arbeitsmappe und Anleitung sind auf Deutsch.',
+        documentation: 'Öffne das Tabellenblatt „Anleitung“. Ersetze anschließend die fiktiven Beiträge im Blatt „Daten“.',
+        downloadDescription: 'Excel-Arbeitsmappe (.xlsx) mit Beispieldaten und Anleitung',
+        preview: { alt: 'Helles Excel-Dashboard mit Impressionen, Interaktionen, Engagement-Rate und Linkklicks.', caption: 'Dashboard-Ausschnitt mit fiktiven Social-Media-Daten.' },
+      },
+      en: {
+        description: 'Light Excel dashboard for social media reporting. Compare impressions, interactions, engagement rate and link clicks by platform and post format.',
+        features: ['Filter by year, month, platform and format', 'Year-over-year comparison, platform and format breakdowns, and a configurable engagement target', 'Manually maintained post data with fictional examples and a built-in guide'],
+        compatibility: 'Microsoft Excel (.xlsx). The workbook and guide are in German.',
+        documentation: 'Open the “Anleitung” sheet for instructions, then replace the sample posts on the “Daten” sheet.',
+        downloadDescription: 'Excel workbook (.xlsx) with sample data and guide',
+        preview: { alt: 'Light Excel dashboard showing impressions, interactions, engagement rate and link clicks.', caption: 'Dashboard excerpt with fictional social media data.' },
+      },
+    },
+  },
+  {
+    slug: 'jahreskalender-a3', code: 'CAL/004', name: { de: 'Jahreskalender A3', en: 'A3 Perpetual Calendar' },
+    category: 'indesign', cents: 0, accent: '#72e4a7', icon: 'calendar_month', thumbnail: true,
+    copy: {
+      de: {
+        description: 'Jahresunabhängiger Kalender im A3-Querformat mit zwölf Monatsspalten, leerem Jahresfeld und dezenten dunkelgrünen Balken.',
+        features: ['420 × 297 mm mit Tageszahlen und Schreiblinien für alle 366 Kalendertage', 'Der 29. Februar ist enthalten. Das Jahr lässt sich in InDesign oder nach dem Druck von Hand ergänzen.', 'Text und Linien auf getrennten Ebenen in InDesign editieren'],
+        compatibility: 'Adobe InDesign Desktop mit UXP-Skriptunterstützung (.idjs).',
+        documentation: 'Die deutsche Anleitung im ZIP erklärt die Installation des Skripts und das Anlegen des Kalenderdokuments.',
+        downloadDescription: 'ZIP mit InDesign-Skript und deutscher Anleitung',
+        preview: { alt: 'A3-Querformat mit zwölf Monatsspalten, leeren Tageszeilen und dunkelgrünen Balken.', caption: 'Darstellung des Kalenderlayouts mit leerem Jahresfeld.' },
+      },
+      en: {
+        description: 'Perpetual A3 landscape calendar with twelve month columns, a blank year field and subtle dark-green bars.',
+        features: ['420 × 297 mm with day numbers and writing lines for all 366 calendar days', '29 February is included. Add the year in InDesign or by hand after printing.', 'Edit text and lines on separate layers in InDesign'],
+        compatibility: 'Adobe InDesign desktop with UXP script support (.idjs).',
+        documentation: 'The German guide in the ZIP explains how to install the script and create the calendar document.',
+        downloadDescription: 'ZIP with an InDesign script and German instructions',
+        preview: { alt: 'A3 landscape layout with twelve month columns, blank writing rows and dark-green bars.', caption: 'Calendar layout illustration with a blank year field.' },
+      },
     },
   },
 ];

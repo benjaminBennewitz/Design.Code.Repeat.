@@ -36,8 +36,10 @@ export class ShopProductComponent {
   readonly product = computed(() => SHOP_PRODUCTS.find(item => item.slug === this.params().get('slug')));
   readonly packageInfo = computed(() => SHOP_PACKAGES[this.product()?.slug ?? '']);
   readonly packageSize = formatPackageSize;
-  readonly comparison = computed(() => this.product()?.copy[this.language()].comparison);
-  readonly views = computed<readonly MediaView[]>(() => this.comparison() ? ['layout'] : ['cover', 'layout']);
+  readonly copy = computed(() => this.product()?.copy[this.language()]);
+  readonly comparison = computed(() => this.copy()?.comparison);
+  readonly preview = computed(() => this.copy()?.preview);
+  readonly views = computed<readonly MediaView[]>(() => this.comparison() || this.preview() ? ['layout'] : ['cover', 'layout']);
   readonly quickStart = computed(() => this.product()?.copy[this.language()].quickStart ?? { title: this.ui().quickStartTitle, steps: this.ui().quickStart });
   readonly view = linkedSignal<ShopProduct | undefined, MediaView>({
     source: this.product,
@@ -54,15 +56,15 @@ export class ShopProductComponent {
       const product = this.product();
       this.seo.setPage({
         title: `${product?.name[this.language()] ?? this.ui().missing} | DCR//TOOLS`,
-        description: product ? (this.shopEnabled ? product.copy[this.language()].description : `${product.copy[this.language()].description} ${this.release().availableSoon}.`) : this.ui().missingText,
-        keywords: product ? [product.name[this.language()], 'InDesign', 'DCR Tools'] : [],
+        description: product ? (this.shopEnabled || !product.cents ? product.copy[this.language()].description : `${product.copy[this.language()].description} ${this.release().availableSoon}.`) : this.ui().missingText,
+        keywords: product ? [product.name[this.language()], this.ui()[product.category], 'DCR Tools'] : [],
       }, product ? `/shop/product/${product.slug}` : '/shop', 'website', this.shopEnabled && product ? environment.robots : 'noindex, follow');
     });
   }
 
   /** Benennt die aktuell angezeigte Bildart passend zum Produkt. */
   mediaLabel(view: MediaView): string {
-    return this.comparison() ? this.ui().comparison : this.ui()[view];
+    return this.comparison() ? this.ui().comparison : this.preview() ? this.ui().previewLabel : this.ui()[view];
   }
 
   /** Wechselt in der vergrößerten Ansicht zwischen den beiden Standbildern. */

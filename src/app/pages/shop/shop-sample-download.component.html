@@ -11,7 +11,7 @@
   @switch (view()) {
     @case ('help') {
       <div class="shop-verification__topics">
-        @for (topic of ui().topics; track topic.title) {
+        @for (topic of topics(); track topic.title) {
           <details dcrFaqDisclosure>
             <summary>
               <span>{{ topic.title }}</span>
@@ -27,7 +27,7 @@
       </div>
     }
     @case ('thanks') {
-      <p>{{ ui().thanksText }}</p>
+      <p>{{ thanksText() }}</p>
       <p class="shop-verification__note">{{ ui().downloadStatus }}</p>
       <div class="shop-verification__actions">
         <button class="dcr-button dcr-button--accent" type="button" (click)="verification.close()">{{ ui().finish }}</button>

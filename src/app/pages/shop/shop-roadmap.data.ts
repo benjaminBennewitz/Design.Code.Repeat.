@@ -37,13 +37,6 @@ export const SHOP_CONCEPTS: readonly ShopConcept[] = [
     },
   },
   {
-    code: 'XL/003', name: { de: 'Interaktive Dashboards', en: 'Interactive Dashboards' }, category: 'excel', icon: 'dashboard', accent: '#72e4a7',
-    description: {
-      de: 'Übersichtliche Arbeitsmappen mit Kennzahlen, Filtern und Auswertungen für wiederkehrende Berichte. Konkrete Anwendungsfälle sind offen.',
-      en: 'Workbooks with KPIs, filters and analytics for recurring reports. Specific use cases remain open.',
-    },
-  },
-  {
     code: 'WD/001', name: { de: 'Suchen & Ersetzen (RegEx)', en: 'Find & Replace (Regex)' }, category: 'word', icon: 'manage_search', accent: '#92b6ff',
     description: {
       de: 'Erweiterte Textsuche mit RegEx, Trefferliste und kontrollierter Ersetzung unter Erhalt der Dokumentstruktur.',

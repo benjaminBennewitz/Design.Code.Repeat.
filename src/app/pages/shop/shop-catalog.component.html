@@ -110,7 +110,7 @@
         <article class="shop-card" [style.--shop-accent]="entry.accent">
           @if (entry.kind === 'product') {
             <a class="shop-card__visual" [routerLink]="['/shop/product', entry.slug]" [attr.aria-label]="ui().details + ' · ' + entry.name[language()]">
-              @if (entry.icon; as icon) {
+              @if (!entry.thumbnail && entry.icon; as icon) {
                 <dcr-shop-icon-cover [code]="entry.code" [icon]="icon" [label]="ui()[entry.category]" />
               } @else {
                 <img [src]="image(entry)" width="960" height="640" loading="lazy" decoding="async" alt="">

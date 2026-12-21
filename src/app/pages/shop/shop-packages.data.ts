@@ -1,4 +1,4 @@
-/** @file Metadaten der vorliegenden Produktpakete; keine Downloadadressen. */
+/** @file Metadaten der Produktdateien und ihrer Lieferumfänge. */
 
 import { ShopLanguage } from './shop-products.data';
 
@@ -13,6 +13,7 @@ export interface ShopPackageFile {
 /** Beschreibt eine konkrete, unveränderliche Paketversion. */
 export interface ShopPackage {
   readonly filename: string;
+  readonly format?: 'XLSX';
   readonly version: string;
   readonly bytes: number;
   readonly sha256: string;
@@ -371,6 +372,68 @@ export const SHOP_PACKAGES: Readonly<Partial<Record<string, ShopPackage>>> = {
         "description": {
           "de": "Wochenplaner mit Skript, Anleitung, Lizenz und Beispielen",
           "en": "Wochenplaner with script, guide, licence and examples"
+        }
+      }
+    ]
+  },
+  "cyber-analytics-dark": {
+    "filename": "Cyber_Analytics_Dark_v8.xlsx",
+    "version": "8",
+    "bytes": 109799,
+    "sha256": "b29989820e754839d60abd0e1e7d9db2fc4f4ccee5017f95a859afedf8b16897",
+    "files": [
+      {
+        "path": "Cyber_Analytics_Dark_v8.xlsx",
+        "bytes": 109799,
+        "icon": "table_chart",
+        "description": {
+          "de": "Excel-Arbeitsmappe mit Beispieldaten und Anleitung",
+          "en": "Excel workbook with sample data and guide"
+        }
+      }
+    ],
+    "format": "XLSX"
+  },
+  "social-insights-light": {
+    "filename": "Social_Insights_Light_v4.xlsx",
+    "version": "4",
+    "bytes": 142115,
+    "sha256": "a9e226dc23cd24c60187a7b0f8316cabcb5feae8d3588b8a243643d82f3250f6",
+    "files": [
+      {
+        "path": "Social_Insights_Light_v4.xlsx",
+        "bytes": 142115,
+        "icon": "table_chart",
+        "description": {
+          "de": "Excel-Arbeitsmappe mit Beispieldaten und Anleitung",
+          "en": "Excel workbook with sample data and guide"
+        }
+      }
+    ],
+    "format": "XLSX"
+  },
+  "jahreskalender-a3": {
+    "filename": "DCR-TOOLS_Jahreskalender-A3_v1.1.1.zip",
+    "version": "1.1.1",
+    "bytes": 3562,
+    "sha256": "dea79890551677e597aa51a641e9f958467374ab512ca45f836bba405b8d3d81",
+    "files": [
+      {
+        "path": "Anleitung.txt",
+        "bytes": 1183,
+        "icon": "description",
+        "description": {
+          "de": "Deutsche Installations- und Bedienungsanleitung",
+          "en": "German setup and usage guide"
+        }
+      },
+      {
+        "path": "DCR-TOOLS_Jahreskalender-A3.idjs",
+        "bytes": 6784,
+        "icon": "code",
+        "description": {
+          "de": "UXP-Skript für Adobe InDesign",
+          "en": "UXP script for Adobe InDesign"
         }
       }
     ]
