@@ -43,7 +43,8 @@ if [[ ! -f "$TMP_DIR/index.html" ]]; then
 fi
 
 echo "[DCR] Build nach $WEB_DIR spiegeln..."
-rsync -a --delete --exclude='.well-known/' "$TMP_DIR/" "$WEB_DIR/"
+# Den separat verwalteten Downloadordner weder ueberschreiben noch loeschen.
+rsync -a --delete --exclude='.well-known/' --exclude='/assets/downloads/' "$TMP_DIR/" "$WEB_DIR/"
 
 echo "[DCR] Besitzer und Rechte korrigieren..."
 chown -R "$WEB_USER:$WEB_GROUP" "$WEB_DIR"

@@ -2,7 +2,36 @@
 
 ## Aktueller Frontend-Stand
 
-Öffentliche WebP-Satzvorschauen und das kostenlose Nutzenbogen-ZIP werden per HTTP abgerufen, mit ihrer SHA-256-Prüfsumme verglichen und bei Übereinstimmung über eine temporäre Blob-URL gespeichert. HTTPS beziehungsweise localhost ist Voraussetzung für Web Crypto. Die Referenzwerte stehen für WebP in `shop-sample-hashes.data.ts` und für ZIP im Paketmanifest `shop-packages.data.ts`. Die kostenpflichtigen ZIPs liegen separat im privaten Archiv. Das Manifest enthält ihre Dateinamen, Größen und Prüfsummen.
+Öffentliche WebP-Satzvorschauen und kostenlose Produktdateien (ZIP oder XLSX) werden per HTTP abgerufen, mit ihrer SHA-256-Prüfsumme verglichen und bei Übereinstimmung über eine temporäre Blob-URL gespeichert. Dazu gehören der Nutzenbogen, der Jahreskalender A3 sowie Cyber Analytics Dark und Social Insights Light. HTTPS beziehungsweise localhost ist Voraussetzung für Web Crypto. Die Referenzwerte stehen für WebP in `shop-sample-hashes.data.ts` und für ZIP und XLSX im Paketmanifest `shop-packages.data.ts`. Die kostenpflichtigen ZIPs liegen separat im privaten Archiv. Das Manifest enthält ihre Dateinamen, Größen und Prüfsummen.
+
+## Gratisdateien bereitstellen
+
+Lokal kann `src/assets/downloads/` für Tests verwendet werden. Git ignoriert den Ordner und das Deploy-Skript lässt ihn beim Packen des Browser-Builds aus. Für den Shop liegen die Dateien im Webroot unter `assets/downloads/`. Dateinamen und SHA-256-Werte müssen dem Paketmanifest entsprechen.
+
+Installiere vor dem nächsten Deployment die aktualisierte Version von `scripts/deploy-dcr-server.sh` auf dem Server unter `/usr/local/bin/deploy-dcr-frontend`. Sie schützt `assets/downloads/` vor dem Löschen und Überschreiben beim Spiegeln mit rsync.
+
+Die Dateien kannst du aus dem Projektordner über den vorhandenen SSH-Zugang in ein separates Verzeichnis auf dem Server übertragen. Die folgenden Befehle sind für die Windows-Eingabeaufforderung gedacht. Falls dein Standard-SSH-Key nicht passt, verwende den Key, den du für das bestehende Deployment nutzt.
+
+```cmd
+ssh ben@159.195.54.12 "mkdir -p ~/dcr-shop-downloads"
+scp "src/assets/downloads/DCR-TOOLS_Nutzenbogen_v0.2.0.zip" "src/assets/downloads/DCR-TOOLS_Jahreskalender-A3_v1.1.1.zip" "src/assets/downloads/Cyber_Analytics_Dark_v8.xlsx" "src/assets/downloads/Social_Insights_Light_v4.xlsx" ben@159.195.54.12:dcr-shop-downloads/
+scp "scripts/deploy-dcr-server.sh" ben@159.195.54.12:dcr-shop-downloads/
+ssh -t ben@159.195.54.12
+```
+
+Auf dem Server die aktualisierte Deploy-Datei installieren und die Gratisdateien bereitstellen.
+
+```bash
+sudo install -m 755 ~/dcr-shop-downloads/deploy-dcr-server.sh /usr/local/bin/deploy-dcr-frontend
+sudo install -d -o dcr -g dcr -m 755 /home/users/dcr/www/design-code-repeat.de/assets/downloads
+sudo install -o dcr -g dcr -m 644 ~/dcr-shop-downloads/DCR-TOOLS_Nutzenbogen_v0.2.0.zip ~/dcr-shop-downloads/DCR-TOOLS_Jahreskalender-A3_v1.1.1.zip ~/dcr-shop-downloads/Cyber_Analytics_Dark_v8.xlsx ~/dcr-shop-downloads/Social_Insights_Light_v4.xlsx /home/users/dcr/www/design-code-repeat.de/assets/downloads/
+```
+
+Dateien, die bereits von Git erfasst wurden, einmalig aus dem Index nehmen. Die lokale Kopie bleibt dabei erhalten.
+
+```cmd
+git rm -r --cached --ignore-unmatch -- src/assets/downloads/
+```
 
 ## Spätere Django-Integration
 
@@ -13,4 +42,4 @@
 5. Der eigentliche Download-Endpunkt prüft alle Berechtigungen erneut und verbraucht das Abrufkontingent transaktionssicher. Datei streamen, nicht in Angular laden. Keine Weitergabe der ZIP-URL in öffentliche Produktdaten. Native Browser-Speicherfunktion verwenden.
 6. UI-Text bei echter Prüfung: „Paket geprüft – keine bekannten Bedrohungen erkannt (Stand …)“. Kein Versprechen vollständiger Schadcodefreiheit; bei fehlendem Scan „Dateiintegrität geprüft“.
 
-Das hochgeladene Produktpaket ist ein Prototyp und wird durch diesen Frontend-Patch nicht käuflich oder öffentlich herunterladbar. Die echte serverseitige Prüfung wird erst mit dem separaten Shop-Backend implementiert.
+Kostenpflichtige Produktpakete benötigen für die Bereitstellung weiterhin das Shop-Backend. Die echte serverseitige Prüfung wird erst mit dem separaten Shop-Backend implementiert.

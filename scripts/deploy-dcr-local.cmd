@@ -54,7 +54,8 @@ if exist "%ARCHIVE%" del /f /q "%ARCHIVE%"
 
 echo.
 echo [DCR] Build-Archiv erstellen...
-tar -czf "%ARCHIVE%" -C "%BUILD_DIR%" . || exit /b 1
+REM Shop-Downloads werden auf dem Server separat gepflegt.
+tar --exclude="./assets/downloads" -czf "%ARCHIVE%" -C "%BUILD_DIR%" . || exit /b 1
 
 echo.
 echo [DCR] Build-Archiv auf den Server hochladen...
