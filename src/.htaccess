@@ -53,6 +53,9 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
+  # Private Produktdateien nie aus einem alten Webroot-Ordner ausliefern.
+  RewriteRule ^assets/downloads(?:/|$) - [F,L,NC]
+
   RewriteRule ^index\.html$ - [L]
 
   RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -60,6 +63,7 @@ DirectoryIndex index.html
   RewriteRule ^ - [L]
 
   RewriteCond %{REQUEST_URI} !^/api(?:/|$)
+  RewriteCond %{REQUEST_URI} !^/infra-admin-static(?:/|$)
   RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{2,8}(?:$|[?#])
   RewriteRule ^ /index.html [L]
 </IfModule>

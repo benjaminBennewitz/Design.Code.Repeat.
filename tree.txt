@@ -299,6 +299,7 @@ dcr/
 │   │   │   │   ├── shop-roadmap.data.ts
 │   │   │   │   ├── shop-sample-download.component.html
 │   │   │   │   ├── shop-sample-download.component.scss
+│   │   │   │   ├── shop-sample-download.component.spec.ts
 │   │   │   │   ├── shop-sample-download.component.ts
 │   │   │   │   ├── shop-sample-hashes.data.ts
 │   │   │   │   ├── shop-support.component.html
@@ -502,7 +503,10 @@ dcr/
 │   │   └── app.routes.ts
 │   ├── assets/
 │   │   ├── downloads/
-│   │   │   └── DCR-TOOLS_Nutzenbogen_v0.2.0.zip
+│   │   │   ├── Cyber_Analytics_Dark_v8.xlsx
+│   │   │   ├── DCR-TOOLS_Jahreskalender-A3_v1.1.1.zip
+│   │   │   ├── DCR-TOOLS_Nutzenbogen_v0.2.0.zip
+│   │   │   └── Social_Insights_Light_v4.xlsx
 │   │   ├── fonts/
 │   │   │   ├── inter-variable.ttf
 │   │   │   ├── jetbrains-mono-variable.ttf
@@ -667,11 +671,17 @@ dcr/
 │   │   │   │   ├── calendar-lite-cover.svg
 │   │   │   │   ├── calendar-lite-cover.webp
 │   │   │   │   ├── calendar-lite-layout.webp
+│   │   │   │   ├── cyber-analytics-dark-cover.webp
+│   │   │   │   ├── cyber-analytics-dark-layout.webp
+│   │   │   │   ├── jahreskalender-a3-cover.webp
+│   │   │   │   ├── jahreskalender-a3-layout.webp
 │   │   │   │   ├── monthly-cover.svg
 │   │   │   │   ├── monthly-cover.webp
 │   │   │   │   ├── monthly-layout.webp
 │   │   │   │   ├── repeat-sheet-cover.webp
 │   │   │   │   ├── repeat-sheet-layout.webp
+│   │   │   │   ├── social-insights-light-cover.webp
+│   │   │   │   ├── social-insights-light-layout.webp
 │   │   │   │   ├── text-formatting-layout.webp
 │   │   │   │   ├── weekly-planner-cover.svg
 │   │   │   │   ├── weekly-planner-cover.webp
@@ -742,6 +752,7 @@ dcr/
 │   ├── sitemap.xml
 │   └── styles.scss
 ├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── .nvmrc
 ├── angular.json

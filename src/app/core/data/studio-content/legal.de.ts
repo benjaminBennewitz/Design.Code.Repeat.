@@ -77,6 +77,13 @@ export const DE_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         ],
       },
       {
+        title: 'DCR//TOOLS – kostenlose Downloads',
+        paragraphs: [
+          'Kostenlose Produktdateien werden über die eigene Infrastructure API bereitgestellt. Bei einem gestarteten Dateiabruf werden Produkt, Version und Zeitpunkt in einer serverseitigen Statistik erfasst. Eine Integritätsprüfung allein zählt nicht als Download. In dieser Statistik werden weder IP-Adresse noch Nutzerkennung, Cookies oder personenbezogene Profile gespeichert.',
+          'Zum Schutz vor Missbrauch wird die IP-Adresse für kurzfristige pseudonymisierte Kontingentzähler im serverseitigen Cache verwendet. Die Zähler laufen nach dem jeweiligen Minutenfenster ab. Die allgemeinen Hinweise zu technischen Serverprotokollen bleiben unberührt.',
+        ],
+      },
+      {
         title: 'DCR//TOOLS – Shop-Vorschau',
         paragraphs: environment.shop.enabled ? [
           'Der Shop befindet sich in der Vorschau. Die Eingaben in der simulierten Bestellung und Widerrufsfunktion werden ausschließlich im jeweiligen Formular im Browser verarbeitet und nicht an ein Shop-Backend übermittelt oder dauerhaft gespeichert. Bitte verwende ausschließlich Beispieldaten. Es werden keine Bestellungen, Zahlungen oder Widerrufe ausgelöst.',

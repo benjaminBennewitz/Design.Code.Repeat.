@@ -77,6 +77,13 @@ export const EN_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         ],
       },
       {
+        title: 'DCR//TOOLS – free downloads',
+        paragraphs: [
+          'Free product files are provided through our own Infrastructure API. When a file retrieval starts, product, version and time are recorded in server-side statistics. Integrity checks alone are not counted as downloads. The statistics do not store IP addresses, user identifiers, cookies or personal profiles.',
+          'To prevent abuse, IP addresses are used for short-lived pseudonymized rate-limit counters in the server-side cache. These counters expire after the respective one-minute window. The general information on technical server logs remains applicable.',
+        ],
+      },
+      {
         title: 'DCR//TOOLS – Shop preview',
         paragraphs: environment.shop.enabled ? [
           'The shop is currently a preview. Inputs in the simulated order and withdrawal forms are processed only within the browser form and are not sent to a shop backend or stored permanently. Please use example data only. No orders, payments or withdrawals are initiated.',

@@ -377,56 +377,81 @@ export const SHOP_PACKAGES: Readonly<Partial<Record<string, ShopPackage>>> = {
     ]
   },
   "cyber-analytics-dark": {
-    "filename": "Cyber_Analytics_Dark_v8.xlsx",
+    "filename": "DCR-TOOLS_Cyber-Analytics-Dark_v8.zip",
     "version": "8",
-    "bytes": 109799,
-    "sha256": "b29989820e754839d60abd0e1e7d9db2fc4f4ccee5017f95a859afedf8b16897",
+    "bytes": 105320,
+    "sha256": "9987da3f7ad2ca3736fdb8e216b307ec410a6ee2d03bb38d98759f2ee8b25a91",
     "files": [
       {
         "path": "Cyber_Analytics_Dark_v8.xlsx",
         "bytes": 109799,
         "icon": "table_chart",
         "description": {
-          "de": "Excel-Arbeitsmappe mit Beispieldaten und Anleitung",
-          "en": "Excel workbook with sample data and guide"
+          "de": "Excel-Arbeitsmappe mit Beispieldaten und integrierter Anleitung",
+          "en": "Excel workbook with sample data and built-in guide"
+        }
+      },
+      {
+        "path": "Cyber-Analytics-Dark-Anleitung.html",
+        "bytes": 11790,
+        "icon": "description",
+        "description": {
+          "de": "Deutsche HTML-Anleitung",
+          "en": "German HTML guide"
+        }
+      },
+      {
+        "path": "Lizenz.txt",
+        "bytes": 1730,
+        "icon": "gavel",
+        "description": {
+          "de": "Lizenzbedingungen",
+          "en": "Licence terms"
         }
       }
-    ],
-    "format": "XLSX"
+    ]
   },
   "social-insights-light": {
-    "filename": "Social_Insights_Light_v4.xlsx",
+    "filename": "DCR-TOOLS_Social-Insights-Light_v4.zip",
     "version": "4",
-    "bytes": 142115,
-    "sha256": "a9e226dc23cd24c60187a7b0f8316cabcb5feae8d3588b8a243643d82f3250f6",
+    "bytes": 137646,
+    "sha256": "0d55e0c84edab006924be0dac9a4b70acdf08b0b073f1233921fac1eae79e023",
     "files": [
       {
         "path": "Social_Insights_Light_v4.xlsx",
         "bytes": 142115,
         "icon": "table_chart",
         "description": {
-          "de": "Excel-Arbeitsmappe mit Beispieldaten und Anleitung",
-          "en": "Excel workbook with sample data and guide"
-        }
-      }
-    ],
-    "format": "XLSX"
-  },
-  "jahreskalender-a3": {
-    "filename": "DCR-TOOLS_Jahreskalender-A3_v1.1.1.zip",
-    "version": "1.1.1",
-    "bytes": 3562,
-    "sha256": "dea79890551677e597aa51a641e9f958467374ab512ca45f836bba405b8d3d81",
-    "files": [
-      {
-        "path": "Anleitung.txt",
-        "bytes": 1183,
-        "icon": "description",
-        "description": {
-          "de": "Deutsche Installations- und Bedienungsanleitung",
-          "en": "German setup and usage guide"
+          "de": "Excel-Arbeitsmappe mit Beispieldaten und integrierter Anleitung",
+          "en": "Excel workbook with sample data and built-in guide"
         }
       },
+      {
+        "path": "Social-Insights-Light-Anleitung.html",
+        "bytes": 11921,
+        "icon": "description",
+        "description": {
+          "de": "Deutsche HTML-Anleitung",
+          "en": "German HTML guide"
+        }
+      },
+      {
+        "path": "Lizenz.txt",
+        "bytes": 1731,
+        "icon": "gavel",
+        "description": {
+          "de": "Lizenzbedingungen",
+          "en": "Licence terms"
+        }
+      }
+    ]
+  },
+  "jahreskalender-a3": {
+    "filename": "DCR-TOOLS_Jahreskalender-A3_v1.1.2.zip",
+    "version": "1.1.2",
+    "bytes": 8040,
+    "sha256": "2d2cb2839d20500e39fc12ed44f3f6e07ef30d3324d40efa0ca716375b01d78c",
+    "files": [
       {
         "path": "DCR-TOOLS_Jahreskalender-A3.idjs",
         "bytes": 6784,
@@ -434,6 +459,24 @@ export const SHOP_PACKAGES: Readonly<Partial<Record<string, ShopPackage>>> = {
         "description": {
           "de": "UXP-Skript für Adobe InDesign",
           "en": "UXP script for Adobe InDesign"
+        }
+      },
+      {
+        "path": "Jahreskalender-A3-Anleitung.html",
+        "bytes": 10863,
+        "icon": "description",
+        "description": {
+          "de": "Deutsche HTML-Anleitung",
+          "en": "German HTML guide"
+        }
+      },
+      {
+        "path": "Lizenz.txt",
+        "bytes": 1578,
+        "icon": "gavel",
+        "description": {
+          "de": "Lizenzbedingungen",
+          "en": "Licence terms"
         }
       }
     ]

@@ -1,4 +1,4 @@
-/** @file Abruf und Integritätsprüfung öffentlicher Shop-Muster. */
+/** @file Serverseitige Prüfung kostenloser Produktpakete und öffentlicher Layoutmuster. */
 
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FaqDisclosureDirective } from '../../shared/faq-disclosure.directive';
@@ -11,13 +11,13 @@ import { SHOP_SAMPLE_HASHES } from './shop-sample-hashes.data';
 const COPY = {
   de: {
     title: 'Downloadprüfung',
-    checking: 'Datei wird vom Server abgerufen und geprüft …',
+    checking: 'Dateiintegrität wird geprüft …',
     ready: 'Datei erfolgreich geprüft. Du kannst sie jetzt speichern.',
     error: 'Die Datei konnte nicht abgerufen oder verifiziert werden.',
     save: 'Datei speichern', close: 'Schließen', retry: 'Erneut prüfen', help: 'Hilfe beim Download',
     back: 'Zurück zum Download', finish: 'Fertig', report: 'Downloadproblem melden',
-    thanks: 'Danke für deinen Download!',
-    zipThanks: 'Entpacke das ZIP und öffne die beiliegende Anleitung für die ersten Schritte in InDesign.',
+    thanks: 'Download angefordert',
+    zipThanks: 'Sobald der Download abgeschlossen ist, entpacke das ZIP und öffne die beiliegende Anleitung.',
     workbookThanks: 'Öffne die Arbeitsmappe in Excel. Die ersten Schritte findest du auf dem Blatt „Anleitung“.',
     downloadStatus: 'Den Status findest du im Downloadverlauf deines Browsers.',
     saveAgain: 'Noch einmal speichern',
@@ -31,13 +31,13 @@ const COPY = {
   },
   en: {
     title: 'Download verification',
-    checking: 'Retrieving and verifying the file …',
+    checking: 'Verifying file integrity …',
     ready: 'The file has been verified and is ready to save.',
     error: 'The file could not be retrieved or verified.',
     save: 'Save file', close: 'Close', retry: 'Try again', help: 'Download help',
     back: 'Back to download', finish: 'Done', report: 'Report a download problem',
-    thanks: 'Thanks for downloading!',
-    zipThanks: 'Extract the ZIP and open the included guide to get started in InDesign.',
+    thanks: 'Download requested',
+    zipThanks: 'Once the download is complete, extract the ZIP and open the included guide.',
     workbookThanks: 'Open the workbook in Excel. The “Anleitung” sheet explains how to get started.',
     downloadStatus: 'Check your browser’s download history for the download status.',
     saveAgain: 'Save again',
@@ -51,7 +51,7 @@ const COPY = {
   },
 } as const;
 
-/** Prüft die tatsächlich empfangenen Bytes, bevor ein Muster gespeichert werden kann. */
+/** Prüft Gratispakete serverseitig und Layoutmuster lokal vor dem Speichern. */
 @Component({
   selector: 'dcr-shop-sample-download',
   imports: [RouterLink, FaqDisclosureDirective],
@@ -66,7 +66,7 @@ export class ShopSampleDownloadComponent {
   private readonly injector = inject(Injector);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('verification');
   readonly ui = computed(() => COPY[this.language()]);
-  /** Öffentliches Gratispaket oder Layoutmuster einer Produktvorschau. */
+  /** Versioniertes Gratispaket aus dem privaten Storage oder öffentliches Layoutmuster. */
   readonly file = computed(() => {
     const product = this.product();
     const pack = SHOP_PACKAGES[product.slug];
@@ -75,7 +75,8 @@ export class ShopSampleDownloadComponent {
       const type = format === 'XLSX'
         ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         : 'application/zip';
-      return { name: pack.filename, url: `assets/downloads/${pack.filename}`, hash: pack.sha256, type, format };
+      const url = `/api/downloads/${encodeURIComponent(product.slug)}/${encodeURIComponent(pack.version)}/`;
+      return { name: pack.filename, url, checkUrl: `${url}check/`, version: pack.version, bytes: pack.bytes, hash: pack.sha256, type, format };
     }
     return {
       name: `${product.slug}-layout.webp`,
@@ -103,14 +104,14 @@ export class ShopSampleDownloadComponent {
     inject(DestroyRef).onDestroy(() => this.cleanup());
   }
 
-  /** Öffnet den nativen Dialog und startet den echten Dateiaufruf. */
+  /** Öffnet den nativen Dialog und startet die Integritätsprüfung. */
   open(): void {
     this.view.set('download');
     this.dialog().nativeElement.showModal();
     void this.verify();
   }
 
-  /** Ruft das öffentliche Muster ohne Cache ab und vergleicht dessen SHA-256-Wert. */
+  /** Prüft Produktdateien serverseitig ohne Downloadstart; Layoutmuster weiterhin lokal. */
   async verify(): Promise<void> {
     this.cleanup();
     const controller = new AbortController();
@@ -118,7 +119,22 @@ export class ShopSampleDownloadComponent {
     this.state.set('checking');
     const file = this.file();
     try {
-      if (!file.hash || !globalThis.crypto?.subtle) throw new Error('Missing integrity reference');
+      if (!file.hash) throw new Error('Missing integrity reference');
+      if (file.checkUrl) {
+        const response = await fetch(file.checkUrl, { cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+        if (!response.ok) throw new Error('Download unavailable');
+        const result = await response.json();
+        if (result.integrity !== 'verified' || result.sha256 !== file.hash || result.filename !== file.name
+          || result.version !== file.version || result.bytes !== file.bytes) {
+          throw new Error('Release mismatch');
+        }
+        if (controller.signal.aborted) return;
+        // Erst der native Browserabruf löst im Backend ein Download-Ereignis aus.
+        this.downloadUrl.set(file.url);
+        this.state.set('ready');
+        return;
+      }
+      if (!globalThis.crypto?.subtle) throw new Error('Missing integrity support');
       const response = await fetch(file.url, { cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
       if (!response.ok) throw new Error('Download unavailable');
       const bytes = await response.arrayBuffer();
@@ -161,7 +177,7 @@ export class ShopSampleDownloadComponent {
   cleanup(): void {
     this.request?.abort();
     this.request = undefined;
-    if (this.downloadUrl()) URL.revokeObjectURL(this.downloadUrl());
+    if (this.downloadUrl().startsWith('blob:')) URL.revokeObjectURL(this.downloadUrl());
     this.downloadUrl.set('');
   }
 }
