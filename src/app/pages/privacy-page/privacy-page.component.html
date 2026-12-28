@@ -1,22 +1,44 @@
-<main class="legal-page">
-  <section class="legal-page__hero dcr-section dcr-viewport-section dcr-section-flow" id="datenschutz">
-    <div class="dcr-container legal-page__content">
-      <p class="dcr-eyebrow">privacy.policy</p>
-      <h1 [dcrTextReveal]="content().privacyTitle"></h1>
-      <button class="dcr-button dcr-button--primary" type="button" (click)="cookieConsentService.openSettings()">
-        <span class="material-symbols-outlined" aria-hidden="true">cookie</span>
-        {{ cookieSettingsLabel() }}
-      </button>
+<main class="dcr-container legal-page legal-page--privacy">
+  <header class="legal-page__header" id="datenschutz">
+    <div class="legal-page__mesh" aria-hidden="true">
+      @for (column of [0, 1, 2, 3, 4, 5, 6, 7]; track column) {
+        <div class="legal-page__mesh-column" [style.--mesh-column]="column">
+          @for (row of [0, 1, 2, 3, 4]; track row) {
+            <span class="legal-page__mesh-cell" [style.--mesh-row]="row"></span>
+          }
+        </div>
+      }
     </div>
-  </section>
+    <h1>{{ content().privacyTitle }}</h1>
+    <button class="dcr-button dcr-button--primary" type="button" (click)="cookieConsentService.openSettings()">
+      <span class="material-symbols-outlined" aria-hidden="true">cookie</span>
+      {{ cookieSettingsLabel() }}
+    </button>
+  </header>
 
-  @for (item of content().privacySections; track item.title; let index = $index) {
-    <section class="legal-page__section dcr-section dcr-viewport-section dcr-section-flow" [id]="'datenschutz-' + (index + 1)">
-      <div class="dcr-container legal-page__content">
-        <span class="legal-page__index">0{{ index + 1 }}</span>
-        <h2 [dcrTextReveal]="item.title"></h2>
-        @for (paragraph of item.paragraphs; track paragraph) { <p>{{ paragraph }}</p> }
-      </div>
-    </section>
-  }
+  <div class="legal-page__reader">
+    <nav class="legal-page__contents" aria-labelledby="privacy-contents-title">
+      <h2 id="privacy-contents-title">{{ contentsLabel() }}</h2>
+      <ul>
+        @for (item of content().privacySections; track item.title; let index = $index) {
+          <li>
+            <a [routerLink]="[]" [fragment]="'datenschutz-' + (index + 1)" queryParamsHandling="preserve">
+              {{ item.title }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="legal-page__sections">
+      @for (item of content().privacySections; track item.title; let index = $index) {
+        <section class="legal-page__section" [id]="'datenschutz-' + (index + 1)">
+          <h2>{{ item.title }}</h2>
+          @for (paragraph of item.paragraphs; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+        </section>
+      }
+    </div>
+  </div>
 </main>

@@ -35,8 +35,8 @@ export const DE_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         lines: [
           'E-Mail: kontakt@design-code-repeat.de',
           'Telefon: +49 162 9038166',
-          'Weitere schnelle Kontaktaufnahme: Kontaktformular im Bereich Kontakt',
         ],
+        contactFormLabel: 'Zum Kontaktformular',
       },
       {
         title: 'Haftung für Inhalte und Links',
@@ -61,11 +61,10 @@ export const DE_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         ],
       },
       {
-        title: 'Kontaktformular und Infrastructure API',
+        title: 'Kontaktformular',
         paragraphs: [
-          'Wenn du das Kontaktformular nutzt, werden Name, E-Mail-Adresse, optional Unternehmen/Organisation, gewähltes Thema und Nachricht verarbeitet, um deine Anfrage zu bearbeiten. Unternehmen und Thema dienen der Einordnung der Anfrage und werden für die Übermittlung in die Nachricht integriert. An die zentrale Same-Origin Infrastructure API werden ausschließlich Name, E-Mail-Adresse, Nachricht und das technische Honeypot-Feld übermittelt.',
-          'Vor dem Versand wird über /api/csrf/ ein technisch notwendiger CSRF-Schutz aufgebaut. Dabei setzt der Server einen Secure-, HttpOnly- und SameSite=Lax-Cookie und liefert zusätzlich einen CSRF-Token für den nachfolgenden Request. Die API nutzt außerdem serverseitige Validierung, Honeypot-Schutz und Rate Limiting. Diese Mechanismen dienen ausschließlich der Sicherheit und Missbrauchsabwehr.',
-          'Erfolgreiche Anfragen werden über die eigene Server- und Mailinfrastruktur an kontakt@design-code-repeat.de zugestellt. Die Angaben werden nicht für Werbung, Newsletter oder Profilbildung verwendet.',
+          'Wenn du mir über das Kontaktformular schreibst, verwende ich deinen Namen, deine E-Mail-Adresse, das gewählte Thema und deine Nachricht, um deine Anfrage zu bearbeiten und dir zu antworten. Wenn du freiwillig ein Unternehmen oder eine Organisation angibst, nutze ich diese Angabe zur Einordnung deiner Anfrage.',
+          'Deine Anfrage wird per E-Mail an kontakt@design-code-repeat.de zugestellt. Ich verwende deine Angaben nicht für Werbung, Newsletter oder Profilbildung.',
         ],
       },
       {
@@ -79,7 +78,7 @@ export const DE_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
       {
         title: 'DCR//TOOLS – kostenlose Downloads',
         paragraphs: [
-          'Kostenlose Produktdateien werden über die eigene Infrastructure API bereitgestellt. Bei einem gestarteten Dateiabruf werden Produkt, Version und Zeitpunkt in einer serverseitigen Statistik erfasst. Eine Integritätsprüfung allein zählt nicht als Download. In dieser Statistik werden weder IP-Adresse noch Nutzerkennung, Cookies oder personenbezogene Profile gespeichert.',
+          'Kostenlose Produktdateien werden über die eigene Serverinfrastruktur bereitgestellt. Bei einem gestarteten Dateiabruf werden Produkt, Version und Zeitpunkt in einer serverseitigen Statistik erfasst. Eine Integritätsprüfung allein zählt nicht als Download. In dieser Statistik werden weder IP-Adresse noch Nutzerkennung, Cookies oder personenbezogene Profile gespeichert.',
           'Zum Schutz vor Missbrauch wird die IP-Adresse für kurzfristige pseudonymisierte Kontingentzähler im serverseitigen Cache verwendet. Die Zähler laufen nach dem jeweiligen Minutenfenster ab. Die allgemeinen Hinweise zu technischen Serverprotokollen bleiben unberührt.',
         ],
       },
@@ -104,13 +103,13 @@ export const DE_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         title: 'Lokale Speicherung und notwendige Cookies',
         paragraphs: [
           'Die Website kann lokal in deinem Browser speichern, dass Datenschutz-/Cookie-Einstellungen bestätigt wurden. Diese Information bleibt auf deinem Gerät und wird nicht für Tracking verwendet.',
-          'Für das Kontaktformular wird ein technisch notwendiger CSRF-Cookie eingesetzt. Er dient ausschließlich dem Schutz vor Cross-Site-Request-Forgery und kann wegen HttpOnly nicht durch JavaScript ausgelesen werden.',
+          'Beim Absenden des Kontaktformulars wird ein technisch notwendiges Sicherheits-Cookie eingesetzt. Es schützt das Formular vor unberechtigten Anfragen.',
         ],
       },
       {
         title: 'Hosting und Serverbetrieb',
         paragraphs: [
-          'Die Website sowie die serverseitige Infrastructure API werden auf angemieteter Serverinfrastruktur der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Deutschland, betrieben. Dabei können technisch erforderliche Verbindungsdaten verarbeitet werden. Der Server, die Webanwendung und die Maildienste werden innerhalb dieser Infrastruktur eigenständig administriert.',
+          'Die Website sowie die serverseitigen Funktionen werden auf angemieteter Serverinfrastruktur der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Deutschland, betrieben. Dabei können technisch erforderliche Verbindungsdaten verarbeitet werden. Der Server, die Webanwendung und die Maildienste werden innerhalb dieser Infrastruktur eigenständig administriert.',
         ],
       },
       {

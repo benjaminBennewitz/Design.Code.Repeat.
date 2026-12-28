@@ -35,8 +35,8 @@ export const EN_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         lines: [
           'Email: kontakt@design-code-repeat.de',
           'Phone: +49 162 9038166',
-          'Additional fast contact option: contact form in the contact section',
         ],
+        contactFormLabel: 'Go to the contact form',
       },
       {
         title: 'Liability for content and links',
@@ -61,11 +61,10 @@ export const EN_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         ],
       },
       {
-        title: 'Contact form and Infrastructure API',
+        title: 'Contact form',
         paragraphs: [
-          'When you use the contact form, your name, email address, optional company/organization, selected topic and message are processed to handle your inquiry. Company and topic are used to classify the inquiry and are integrated into the message before transmission. Only name, email address, message and the technical honeypot field are sent to the central same-origin Infrastructure API.',
-          'Before submission, /api/csrf/ establishes the technically necessary CSRF protection. The server sets a Secure, HttpOnly and SameSite=Lax cookie and returns a CSRF token for the following request. The API also uses server-side validation, honeypot protection and rate limiting. These mechanisms are used exclusively for security and abuse prevention.',
-          'Successful inquiries are delivered through the self-managed server and mail infrastructure to kontakt@design-code-repeat.de. The information is not used for advertising, newsletters or profiling.',
+          'When you use the contact form, I use your name, email address, selected topic and message to handle your inquiry and reply to you. If you choose to provide a company or organization, I use it to put your inquiry in context.',
+          'Your inquiry is delivered by email to kontakt@design-code-repeat.de. I do not use your information for advertising, newsletters or profiling.',
         ],
       },
       {
@@ -79,7 +78,7 @@ export const EN_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
       {
         title: 'DCR//TOOLS – free downloads',
         paragraphs: [
-          'Free product files are provided through our own Infrastructure API. When a file retrieval starts, product, version and time are recorded in server-side statistics. Integrity checks alone are not counted as downloads. The statistics do not store IP addresses, user identifiers, cookies or personal profiles.',
+          'Free product files are provided through our own server infrastructure. When a file retrieval starts, product, version and time are recorded in server-side statistics. Integrity checks alone are not counted as downloads. The statistics do not store IP addresses, user identifiers, cookies or personal profiles.',
           'To prevent abuse, IP addresses are used for short-lived pseudonymized rate-limit counters in the server-side cache. These counters expire after the respective one-minute window. The general information on technical server logs remains applicable.',
         ],
       },
@@ -104,13 +103,13 @@ export const EN_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
         title: 'Local storage and necessary cookies',
         paragraphs: [
           'The website may store your privacy/cookie settings locally in your browser. This information remains on your device and is not used for tracking.',
-          'The contact form uses a technically necessary CSRF cookie. It is used exclusively to protect against cross-site request forgery and cannot be read by JavaScript because it is HttpOnly.',
+          'Submitting the contact form uses a strictly necessary security cookie. It protects the form against unauthorized requests.',
         ],
       },
       {
         title: 'Hosting and server operation',
         paragraphs: [
-          'The website and the server-side Infrastructure API are operated on rented server infrastructure provided by netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Germany. Technically necessary connection data may be processed in this context. The server, web application and mail services are administered independently within this infrastructure.',
+          'The website and its server-side functions are operated on rented server infrastructure provided by netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Germany. Technically necessary connection data may be processed in this context. The server, web application and mail services are administered independently within this infrastructure.',
         ],
       },
       {

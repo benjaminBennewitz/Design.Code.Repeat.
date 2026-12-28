@@ -304,7 +304,11 @@ export interface StudioContent {
     readonly noticeSeo: SeoPageContent;
     readonly privacySeo: SeoPageContent;
     readonly noticeTitle: string;
-    readonly noticeSections: readonly { readonly title: string; readonly lines: readonly string[] }[];
+    readonly noticeSections: readonly {
+      readonly title: string;
+      readonly lines: readonly string[];
+      readonly contactFormLabel?: string;
+    }[];
     readonly privacyTitle: string;
     readonly privacySections: readonly { readonly title: string; readonly paragraphs: readonly string[] }[];
   };

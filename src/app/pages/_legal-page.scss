@@ -1,0 +1,331 @@
+/*###############################
+###
+###     Design. Code. Repeat.
+###     _legal-page.scss
+###     BASED ON: Angular 22, SCSS
+###     AUTHOR: Benjamin Bennewitz
+###
+###       ██████╗  ▀█
+###       ██╔══██╗ █▄
+###       ██████╦╝
+###       ██╔══██╗
+###       ██████╦╝
+###       ╚═════╝
+###
+#################################*/
+
+/*
+   INHALTSVERZEICHNIS
+   01 Gemeinsames Layout für Rechtstexte
+*/
+
+/* ==========================================================================
+   Gemeinsames Layout für Rechtstexte
+   ========================================================================== */
+.legal-page {
+  --legal-accent: var(--dcr-color-lime);
+  max-width: 70rem;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
+}
+
+.legal-page--notice {
+  min-block-size: calc(100svh - var(--dcr-header-height));
+}
+
+.legal-page--privacy {
+  --legal-accent: var(--dcr-color-primary);
+  max-width: 82rem;
+}
+
+.legal-page__header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  overflow: hidden;
+  margin-block-end: 1.5rem;
+  padding: clamp(1rem, 4vw, 2.75rem);
+  padding-block-start: clamp(3rem, 7vw, 6rem);
+  border: 1px solid var(--dcr-color-border-strong);
+  border-inline-start: 4px solid var(--legal-accent);
+  background:
+    linear-gradient(90deg, var(--dcr-color-surface-solid) 20%, transparent),
+    radial-gradient(var(--dcr-color-border-strong) 1px, transparent 1px) 0 0 / 15px 15px,
+    var(--dcr-color-surface-solid);
+}
+
+.legal-page__waves,
+.legal-page__mesh {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.legal-page__waves {
+  inset-block-start: 50%;
+  inset-inline-end: clamp(0rem, 11vw, 8rem);
+  inline-size: clamp(16rem, 43vw, 33rem);
+  aspect-ratio: 1;
+  translate: 25% -50%;
+  color: var(--dcr-color-lime-text);
+  background:
+    radial-gradient(circle, currentColor 0 3px, transparent 4px),
+    repeating-radial-gradient(circle, transparent 0 26px, color-mix(in srgb, currentColor 14%, transparent) 27px 28px, transparent 29px 35px);
+  mask-image: radial-gradient(circle, #000 14%, transparent 69%);
+}
+
+.legal-page__waves span {
+  position: absolute;
+  inset: 3%;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 15px color-mix(in srgb, currentColor 60%, transparent), inset 0 0 10px color-mix(in srgb, currentColor 42%, transparent);
+  opacity: 0;
+  animation: legal-wave 7s linear infinite both;
+}
+
+.legal-page__waves span:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.legal-page__waves span:nth-child(3) {
+  animation-delay: 380ms;
+}
+
+.legal-page__mesh {
+  --legal-mesh-line: color-mix(in srgb, var(--legal-accent) 28%, transparent);
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  inset-block-start: 50%;
+  inset-inline-end: -0.75rem;
+  inline-size: clamp(20rem, 52vw, 39rem);
+  translate: 0 -45%;
+  transform: skewX(-30deg);
+  mask-image: radial-gradient(ellipse at 68% 48%, #000 15%, transparent 72%);
+}
+
+.legal-page__mesh-cell {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.155;
+  border-block-start: 1px solid var(--legal-mesh-line);
+  border-inline-start: 1px solid var(--legal-mesh-line);
+  background: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--legal-mesh-line) 50%, transparent calc(50% + 0.6px));
+}
+
+.legal-page__mesh-cell::before,
+.legal-page__mesh-cell::after {
+  position: absolute;
+  inset: 0;
+  background: var(--legal-accent);
+  opacity: 0;
+  content: '';
+}
+
+.legal-page__mesh-cell::before {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.legal-page__mesh-cell::after {
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.legal-page__mesh-column:nth-child(odd) .legal-page__mesh-cell:nth-child(3n + 1)::before,
+.legal-page__mesh-column:nth-child(even) .legal-page__mesh-cell:nth-child(3n + 2)::after,
+.legal-page__mesh-cell:nth-child(4n)::before {
+  animation: legal-mesh-travel 6s ease-in-out infinite both;
+  animation-delay: calc((var(--mesh-column) * 220ms + var(--mesh-row) * 130ms) - 6s);
+}
+
+.legal-page__header h1 {
+  margin: 0;
+  color: var(--dcr-color-text);
+  font-family: var(--dcr-font-display);
+  font-size: clamp(2rem, 7vw, 6rem);
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+  animation: legal-title-in 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.legal-page__sections {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.legal-page__section,
+.legal-page__contents {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--dcr-color-border);
+  background: var(--dcr-color-surface-solid);
+}
+
+.legal-page__section {
+  scroll-margin-top: calc(var(--dcr-header-height) + 1rem);
+}
+
+.legal-page__section:target {
+  border-inline-start-color: var(--legal-accent);
+  box-shadow: inset 3px 0 var(--legal-accent);
+}
+
+.legal-page--notice .legal-page__section:nth-child(2) {
+  border-color: color-mix(in srgb, var(--legal-accent) 42%, var(--dcr-color-border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--legal-accent) 8%, var(--dcr-color-surface-solid)), var(--dcr-color-surface-solid));
+}
+
+.legal-page h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--dcr-font-display);
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  line-height: 1.12;
+}
+
+.legal-page p {
+  max-width: 74ch;
+  margin: 0;
+  color: var(--dcr-color-text-muted);
+  line-height: 1.65;
+}
+
+.legal-page p + p {
+  margin-block-start: 0.55rem;
+}
+
+.legal-page--notice .legal-page__section:first-child p + p {
+  margin-block-start: 0;
+}
+
+.legal-page__link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-start: 0.25rem;
+  color: var(--dcr-color-lime-text);
+  text-decoration: none;
+}
+
+.legal-page__link-label {
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 220ms ease;
+}
+
+.legal-page__link:is(:hover, :focus-visible) .legal-page__link-label {
+  background-size: 100% 2px, 100% 1px;
+}
+
+.legal-page__reader {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+.legal-page__contents {
+  padding-inline: clamp(0.875rem, 2vw, 1.375rem);
+  border-block-start: 2px solid var(--legal-accent);
+}
+
+.legal-page .legal-page__contents h2 {
+  overflow-wrap: normal;
+  font-size: 1.25rem;
+}
+
+.legal-page__contents ul {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-page__contents a {
+  display: flex;
+  min-height: 2rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  color: var(--dcr-color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.legal-page__contents a:is(:hover, :focus-visible) {
+  background: var(--dcr-color-surface-strong);
+  color: var(--dcr-color-primary-text);
+  text-decoration: underline;
+}
+
+.legal-page :is(a, button):focus-visible {
+  outline: 2px solid var(--dcr-focus-ring-color);
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .legal-page--notice .legal-page__sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .legal-page--notice .legal-page__section:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .legal-page__reader {
+    grid-template-columns: minmax(15rem, 0.32fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 54rem) {
+  .legal-page__contents {
+    position: sticky;
+    inset-block-start: calc(var(--dcr-header-height) + 1rem);
+    max-height: calc(100svh - var(--dcr-header-height) - 2rem);
+    overflow: auto;
+  }
+}
+
+@keyframes legal-wave {
+  0% { opacity: 0; transform: scale(0.06); }
+  4% { opacity: 0.9; }
+  15% { opacity: 0.45; }
+  32%, 100% { opacity: 0; transform: scale(1.05); }
+}
+
+@keyframes legal-mesh-travel {
+  0%, 27%, 100% { opacity: 0.035; }
+  7% { opacity: 0.48; }
+  14% { opacity: 0.23; }
+}
+
+@keyframes legal-title-in {
+  from { transform: translateY(0.65rem); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-page__waves span,
+  .legal-page__mesh-cell::before,
+  .legal-page__mesh-cell::after,
+  .legal-page__header h1 {
+    animation: none !important;
+  }
+
+  .legal-page__waves span {
+    opacity: 0;
+  }
+
+  .legal-page__mesh-cell:nth-child(3n + 1)::before {
+    opacity: 0.17;
+  }
+
+  .legal-page__link-label {
+    transition: none;
+  }
+}

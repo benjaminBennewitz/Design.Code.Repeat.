@@ -1,15 +1,15 @@
 /* src/app/pages/privacy-page/privacy-page.component.ts */
 /** @file Datenschutzhinweise der Studio-Website. */
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { SeoService } from '../../core/services/seo.service';
 import { CookieConsentService } from '../../core/services/cookie-consent.service';
-import { TextRevealDirective } from '../../shared/text-reveal.directive';
 
 @Component({
   selector: 'dcr-privacy-page',
   standalone: true,
-  imports: [TextRevealDirective],
+  imports: [RouterLink],
   templateUrl: './privacy-page.component.html',
   styleUrl: './privacy-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,6 +22,10 @@ export class PrivacyPageComponent {
     /** Inhalte in der aktiven Sprache. */
     () => this.languageService.content().legal,
   ); // Inhalte in der aktiven Sprache.
+  /** Beschriftet das Inhaltsverzeichnis in der aktiven Sprache. */
+  readonly contentsLabel = computed(
+    () => this.languageService.language() === 'de' ? 'Inhaltsverzeichnis' : 'Contents',
+  );
   readonly cookieSettingsLabel = computed(
     /** Lokalisierte Beschriftung des Privacy-Triggers. */
     () => (this.languageService.language() === 'de' ? 'Cookie-Einstellungen öffnen' : 'Open cookie settings'),
