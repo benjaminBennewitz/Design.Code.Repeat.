@@ -1,9 +1,13 @@
 <main class="dcr-container legal-page legal-page--notice">
   <header class="legal-page__header" id="impressum">
-    <div class="legal-page__waves" aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
+    <div class="legal-page__mesh" aria-hidden="true">
+      @for (column of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; track column) {
+        <div class="legal-page__mesh-column" [style.--mesh-column]="column">
+          @for (row of [0, 1, 2, 3, 4, 5, 6]; track row) {
+            <span class="legal-page__mesh-cell" [style.--mesh-row]="row"></span>
+          }
+        </div>
+      }
     </div>
     <h1>{{ content().noticeTitle }}</h1>
     <a class="dcr-button dcr-button--primary" routerLink="/datenschutz">{{ content().privacyTitle }}</a>

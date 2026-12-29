@@ -58,51 +58,16 @@
     var(--dcr-color-surface-solid);
 }
 
-.legal-page__waves,
 .legal-page__mesh {
   position: absolute;
   z-index: -1;
   pointer-events: none;
-}
-
-.legal-page__waves {
-  inset-block-start: 50%;
-  inset-inline-end: clamp(0rem, 11vw, 8rem);
-  inline-size: clamp(16rem, 43vw, 33rem);
-  aspect-ratio: 1;
-  translate: 25% -50%;
-  color: var(--dcr-color-lime-text);
-  background:
-    radial-gradient(circle, currentColor 0 3px, transparent 4px),
-    repeating-radial-gradient(circle, transparent 0 26px, color-mix(in srgb, currentColor 14%, transparent) 27px 28px, transparent 29px 35px);
-  mask-image: radial-gradient(circle, #000 14%, transparent 69%);
-}
-
-.legal-page__waves span {
-  position: absolute;
-  inset: 3%;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  box-shadow: 0 0 15px color-mix(in srgb, currentColor 60%, transparent), inset 0 0 10px color-mix(in srgb, currentColor 42%, transparent);
-  opacity: 0;
-  animation: legal-wave 7s linear infinite both;
-}
-
-.legal-page__waves span:nth-child(2) {
-  animation-delay: 180ms;
-}
-
-.legal-page__waves span:nth-child(3) {
-  animation-delay: 380ms;
-}
-
-.legal-page__mesh {
   --legal-mesh-line: color-mix(in srgb, var(--legal-accent) 28%, transparent);
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   inset-block-start: 50%;
   inset-inline-end: -0.75rem;
-  inline-size: clamp(20rem, 52vw, 39rem);
+  inline-size: clamp(21rem, 54.6vw, 40.95rem);
   translate: 0 -45%;
   transform: skewX(-30deg);
   mask-image: radial-gradient(ellipse at 68% 48%, #000 15%, transparent 72%);
@@ -136,9 +101,13 @@
 
 .legal-page__mesh-column:nth-child(odd) .legal-page__mesh-cell:nth-child(3n + 1)::before,
 .legal-page__mesh-column:nth-child(even) .legal-page__mesh-cell:nth-child(3n + 2)::after,
-.legal-page__mesh-cell:nth-child(4n)::before {
-  animation: legal-mesh-travel 6s ease-in-out infinite both;
-  animation-delay: calc((var(--mesh-column) * 220ms + var(--mesh-row) * 130ms) - 6s);
+.legal-page__mesh-column:nth-child(3n + 1) .legal-page__mesh-cell:nth-child(4n)::before {
+  --mesh-phase: mod(
+    calc(9 * var(--mesh-column) * var(--mesh-column) + 11 * var(--mesh-row) * var(--mesh-row) + 7 * var(--mesh-column) * var(--mesh-row)),
+    31
+  );
+  animation: legal-mesh-travel 7.5s ease-in-out infinite both;
+  animation-delay: calc(var(--mesh-phase) * -240ms);
 }
 
 .legal-page__header h1 {
@@ -291,13 +260,6 @@
   }
 }
 
-@keyframes legal-wave {
-  0% { opacity: 0; transform: scale(0.06); }
-  4% { opacity: 0.9; }
-  15% { opacity: 0.45; }
-  32%, 100% { opacity: 0; transform: scale(1.05); }
-}
-
 @keyframes legal-mesh-travel {
   0%, 27%, 100% { opacity: 0.035; }
   7% { opacity: 0.48; }
@@ -310,15 +272,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .legal-page__waves span,
   .legal-page__mesh-cell::before,
   .legal-page__mesh-cell::after,
   .legal-page__header h1 {
     animation: none !important;
-  }
-
-  .legal-page__waves span {
-    opacity: 0;
   }
 
   .legal-page__mesh-cell:nth-child(3n + 1)::before {

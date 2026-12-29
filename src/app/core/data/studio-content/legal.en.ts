@@ -121,7 +121,7 @@ export const EN_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
       {
         title: 'External services and recipients',
         paragraphs: [
-          'Material Symbols, Inter and JetBrains Mono are served locally. The website does not embed external tracking scripts or social-media widgets. A URL is sent to Google PageSpeed Insights only after the user explicitly starts an audit.',
+          'Fonts and icons are served locally. The website does not embed external tracking scripts or social-media widgets. A URL is sent to Google PageSpeed Insights only after the user explicitly starts an audit.',
           'Personal data is disclosed only to technical recipients where necessary for operation, communication or legal obligations. Personal data is not shared for advertising purposes or sold.',
         ],
       },

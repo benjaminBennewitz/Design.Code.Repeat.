@@ -324,12 +324,13 @@ dcr/
 │   │   │   │   ├── thank-you-page.component.html
 │   │   │   │   ├── thank-you-page.component.scss
 │   │   │   │   └── thank-you-page.component.ts
-│   │   │   └── website-audit-page/
-│   │   │       ├── website-audit-content.ts
-│   │   │       ├── website-audit-page.component.html
-│   │   │       ├── website-audit-page.component.scss
-│   │   │       ├── website-audit-page.component.ts
-│   │   │       └── website-audit-print.ts
+│   │   │   ├── website-audit-page/
+│   │   │   │   ├── website-audit-content.ts
+│   │   │   │   ├── website-audit-page.component.html
+│   │   │   │   ├── website-audit-page.component.scss
+│   │   │   │   ├── website-audit-page.component.ts
+│   │   │   │   └── website-audit-print.ts
+│   │   │   └── _legal-page.scss
 │   │   ├── shared/
 │   │   │   ├── action-button/
 │   │   │   │   ├── action-button.component.html

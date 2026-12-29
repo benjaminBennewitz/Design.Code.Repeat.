@@ -121,7 +121,7 @@ export const DE_LEGAL_CONTENT: Pick<StudioContent, 'legal'> = {
       {
         title: 'Externe Dienste und Empfänger',
         paragraphs: [
-          'Material Symbols, Inter und JetBrains Mono werden lokal ausgeliefert. Die Website bindet keine externen Tracking-Skripte oder Social-Media-Widgets ein. Nur bei ausdrücklichem Start des Website-Checks wird die angegebene URL an Google PageSpeed Insights übertragen.',
+          'Schriften und Symbole werden lokal ausgeliefert. Die Website bindet keine externen Tracking-Skripte oder Social-Media-Widgets ein. Nur bei ausdrücklichem Start des Website-Checks wird die angegebene URL an Google PageSpeed Insights übertragen.',
           'Personenbezogene Daten werden nur an technische Empfänger weitergegeben, soweit dies für Betrieb, Kommunikation oder gesetzliche Pflichten erforderlich ist. Eine Weitergabe zu Werbezwecken oder ein Verkauf personenbezogener Daten findet nicht statt.',
         ],
       },
